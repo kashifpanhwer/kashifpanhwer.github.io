@@ -3,16 +3,16 @@
 
 const PRODUCTS = [
   // Vantique Noire perfumes
-  { id:"royal-oud", name:"Royal Oud", cat:"perfumes", catLabel:"Perfume · 100ml", price:12000, rating:5,
+  { id:"royal-oud", name:"Royal Oud", cat:"perfumes", catLabel:"Vantique Noire · Perfume · 100ml", price:12000, rating:5,
     img:"images/royal-oud.jpg", tag:"Bestseller",
     desc:"Deep oud, smoked amber and a whisper of saffron. Our signature scent — bold, warm, unforgettable. Lasts 12+ hours." },
-  { id:"ocean-breeze", name:"Ocean Breeze", cat:"perfumes", catLabel:"Perfume · 100ml", price:6500, rating:5,
+  { id:"ocean-breeze", name:"Ocean Breeze", cat:"perfumes", catLabel:"Vantique Noire · Perfume · 100ml", price:6500, rating:5,
     img:"images/ocean-breeze.jpg", tag:"",
     desc:"Fresh sea salt, bergamot and white musk. Clean and airy — the everyday scent that never tries too hard." },
-  { id:"amber-touch", name:"Amber Touch", cat:"perfumes", catLabel:"Perfume · 100ml", price:8500, rating:4,
+  { id:"amber-touch", name:"Amber Touch", cat:"perfumes", catLabel:"Vantique Noire · Perfume · 100ml", price:8500, rating:4,
     img:"images/amber-touch.jpg", tag:"",
     desc:"Warm amber, vanilla and sandalwood. Soft, golden and elegant — made for evenings and special days." },
-  { id:"midnight", name:"Midnight", cat:"perfumes", catLabel:"Perfume · 100ml", price:9500, rating:5,
+  { id:"midnight", name:"Midnight", cat:"perfumes", catLabel:"Vantique Noire · Perfume · 100ml", price:9500, rating:5,
     img:"images/midnight.jpg", tag:"New",
     desc:"Black pepper, dark rose and vetiver. Mysterious and magnetic — the scent of after-dark confidence." },
   // Naxora watches
