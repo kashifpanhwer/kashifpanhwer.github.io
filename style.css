@@ -170,9 +170,8 @@ footer a:hover{text-decoration:underline}
 @keyframes tgpop{0%{scale:1}40%{scale:1.35}100%{scale:1}}
 /* Project "Built:" line */
 .pc .built{color:var(--tx);font-size:.85rem;font-weight:600;margin:2px 0 8px}
-/* Skill logo tiles: real brand colours, drawn */
-.card .lg.html{background:#e34f26}
-.card .lg.css{background:#1572b6}
-.card .lg.js{background:#f7df1e;color:#111}
-.card .lg.ts{background:#3178c6}
+/* Skill logo tiles: real official brand logos (local files in images/logos/) */
+.card .lg{width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid var(--bd);display:grid;place-items:center;margin-bottom:12px;padding:10px}
+.card .lg img{width:100%;height:100%;object-fit:contain;display:block}
+[data-theme=dark] .card .lg img.dark-invert{filter:invert(1)}
 @media (prefers-reduced-motion:reduce){.rvx{opacity:1;translate:0;scale:1;transition:none}.blob,.pc .th::after,.pic::before,.pc.ch,.ch-ava.wa{animation:none}}
