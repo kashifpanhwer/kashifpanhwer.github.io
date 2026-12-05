@@ -74,14 +74,13 @@ const isConnected = id => { const t = tokens[id]; return !!(t && t.access_token 
 const redirectUri = () => location.origin + location.pathname;
 
 /* ---------- tabs ---------- */
-$$('.navbtn').forEach(b => b.addEventListener('click', () => {
-  $$('.navbtn').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  $$('.tab').forEach(t => t.classList.remove('active'));
-  $('#tab-' + b.dataset.tab).classList.add('active');
-  if (b.dataset.tab === 'queue') renderQueue();
-  if (b.dataset.tab === 'accounts') renderAccounts();
-}));
+function showTab(name) {
+  $$('.navbtn').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
+  $$('.tab').forEach(t => t.classList.toggle('active', t.id === 'tab-' + name));
+  if (name === 'queue') renderQueue();
+  if (name === 'accounts') renderAccounts();
+}
+$$('.navbtn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
 /* ---------- video picker ---------- */
 const dz = $('#dropZone'), vi = $('#videoInput');
@@ -152,60 +151,99 @@ function renderPicker() {
 }
 
 /* ---------- accounts ---------- */
+let fbPendingPages = null;   // pages returned by FB.login, waiting for user to pick one
+let igMissingNote = false;   // FB connected but no IG account linked to the Page
+
 function renderAccounts() {
   $('#accountCards').innerHTML = PLATFORMS.map(p => {
     const ok = isConnected(p.id);
+    const tok = tokens[p.id] || {};
+    let extra = '';
+    if (ok) {
+      extra = '<div class="okbox">Connected ✔' + (tok.name ? ' as <b>' + esc(tok.name) + '</b>' : '') +
+        (tok.pageId ? ' · Page ID ' + esc(tok.pageId) : '') +
+        (tok.igUserId ? ' · IG ID ' + esc(tok.igUserId) : '') +
+        (tok.expires_at ? '<br><span class="muted">Token expires ' + new Date(tok.expires_at).toLocaleString() + '.</span>' : '') + '</div>';
+    } else {
+      extra = '<div class="steps"><b>Setup — free, one time:</b><ol>' + p.steps.map(s => '<li>' + s + '</li>').join('') + '</ol></div>';
+    }
+    // Facebook page picker (after FB.login returns several Pages)
+    if (p.id === 'facebook' && fbPendingPages && fbPendingPages.length) {
+      extra += '<div class="pagepick"><select id="fbPageSelect">' +
+        fbPendingPages.map((pg, i) => '<option value="' + i + '">' + esc(pg.name) + '</option>').join('') +
+        '</select><button class="btn primary sm" id="fbPageSave">Use this Page →</button></div>' +
+        '<p class="muted sm" style="margin-top:8px">Apna Page select karo — isi Page par videos post hongi.</p>';
+    }
+    // Instagram: FB connected but no IG account linked to the Page
+    if (p.id === 'instagram' && !ok && isConnected('facebook') && igMissingNote) {
+      extra += '<div class="warnbox"><b>Instagram account Page se linked nahi hai.</b><br>' +
+        'Fix: Instagram app → Settings → Account type → <b>Business/Creator</b> banao, phir Meta Business Suite → Settings → Instagram accounts → apne Facebook Page se link karo. Phir yahan <b>Connect Instagram</b> dobara dabao.</div>';
+    }
+    // TikTok: code came back but the browser blocked the token exchange (CORS)
+    if (p.id === 'tiktok' && !ok) {
+      const ttCode = store.get('ttPendingCode', null);
+      const ttCORS = store.get('ttCORS', false);
+      if (ttCode) {
+        const verifier = sessionStorage.getItem('kp_tt_verifier') || '';
+        extra += '<div class="warnbox"><b>TikTok se code mil gaya ✔</b>, lekin browser ne token exchange block kar diya (CORS) — TikTok ka token endpoint browser se call allow nahi karta.' +
+          '<br><br>Fallback — apne computer/phone par ye command chalao (Terminal):<br><code>curl -X POST https://open.tiktokapis.com/v2/oauth/token/ -d "client_key=' + esc(settings.tt || 'YOUR_KEY') + '&amp;code=' + esc(ttCode) + '&amp;grant_type=authorization_code&amp;redirect_uri=' + esc(redirectUri()) + '&amp;code_verifier=' + esc(verifier) + '"</code>' +
+          '<br><br>Jo <b>access_token</b> mile, wo neeche paste karo:' +
+          '<input id="ttManualToken" type="text" placeholder="Paste TikTok access_token here">' +
+          '<button class="btn primary sm" id="ttManualSave" style="margin-top:8px">Save token &amp; Connect TikTok</button></div>';
+      } else if (ttCORS) {
+        extra += '<div class="warnbox">TikTok token exchange is browser se block hota hai (CORS). Connect dabao — code milne ke baad fallback steps yahin dikhenge.</div>';
+      }
+    }
     return '<div class="card"><div class="acc-head">' +
       '<span class="p-logo ' + p.cls + '">' + p.logo + '</span>' +
       '<div><b>' + p.name + '</b><br><span class="muted sm">' + esc(p.note) + '</span></div>' +
       '<span class="p-status ' + (ok ? 'pill-ok' : 'pill-no') + '">' + (ok ? '● Connected' : '○ Not connected') + '</span>' +
       '</div>' +
-      (ok
-        ? '<p class="muted sm">Connected. Token expires ' + (tokens[p.id].expires_at ? new Date(tokens[p.id].expires_at).toLocaleString() : '—') + '.</p>'
-        : '<div class="steps"><b>Setup — free, one time:</b><ol>' + p.steps.map(s => '<li>' + s + '</li>').join('') + '</ol></div>') +
+      extra +
       '<div class="acc-actions">' +
       (ok
         ? '<button class="btn ghost sm" data-disconnect="' + p.id + '">Disconnect</button>'
-        : '<button class="btn primary sm" data-connect="' + p.id + '">Connect ' + p.name + '</button>') +
+        : '<button class="btn primary sm" data-connect="' + p.id + '">Connect ' + p.name + '</button>' +
+          '<button class="btn ghost sm" data-wizard="' + p.id + '">⚙ Setup key (1 min)</button>') +
       '<button class="btn ghost sm" data-goto-settings>Open Settings</button>' +
       '</div></div>';
   }).join('');
   $$('[data-connect]').forEach(b => b.addEventListener('click', () => connectPlatform(b.dataset.connect)));
+  $$('[data-wizard]').forEach(b => b.addEventListener('click', () => openWizard(b.dataset.wizard)));
   $$('[data-disconnect]').forEach(b => b.addEventListener('click', () => {
     delete tokens[b.dataset.disconnect]; store.set('tokens', tokens);
+    if (b.dataset.disconnect === 'facebook') { delete tokens.instagram; store.set('tokens', tokens); }
     renderAccounts(); renderPicker(); renderStats();
   }));
-  $$('[data-goto-settings]').forEach(b => b.addEventListener('click', () => {
-    $$('.navbtn').find(x => x.dataset.tab === 'settings').click();
-  }));
+  $$('[data-goto-settings]').forEach(b => b.addEventListener('click', () => showTab('settings')));
+  const fbSave = $('#fbPageSave');
+  if (fbSave) fbSave.addEventListener('click', () => {
+    const sel = $('#fbPageSelect');
+    const pg = fbPendingPages[+sel.value];
+    if (pg) saveFbPage(pg);
+  });
+  const ttSave = $('#ttManualSave');
+  if (ttSave) ttSave.addEventListener('click', () => {
+    const v = $('#ttManualToken').value.trim();
+    if (!v) { alert('Pehle access_token paste karo.'); return; }
+    tokens.tiktok = { access_token: v, expires_at: Date.now() + 3600e3 * 24 * 30, name: 'TikTok (manual token)' };
+    store.set('tokens', tokens);
+    store.set('ttPendingCode', null); store.set('ttCORS', false);
+    renderAccounts(); renderPicker(); renderStats();
+    alert('TikTok connected ✔');
+  });
 }
 
 function connectPlatform(id) {
   if (id === 'youtube') return connectYouTube();
-  if (id === 'tiktok') {
-    if (!settings.tt) { alert('TikTok Client Key missing — add it in Settings first.'); return; }
-    const url = 'https://www.tiktok.com/v2/auth/authorize/?client_key=' + encodeURIComponent(settings.tt) +
-      '&scope=user.info.basic,video.upload&response_type=code&redirect_uri=' + encodeURIComponent(redirectUri()) + '&state=kp_tiktok';
-    window.open(url, '_blank');
-    const code = prompt('After approving on TikTok, you are redirected back here with ?code=XXXX in the URL.\n\nPaste the code here (or paste a full access token if you have one):');
-    if (code) { tokens.tiktok = { access_token: code.trim(), expires_at: 0, note: 'code — exchange needed' }; store.set('tokens', tokens); renderAccounts(); renderPicker(); renderStats(); }
-    return;
-  }
-  // facebook + instagram share the Meta app
-  if (!settings.meta) { alert('Meta App ID missing — add it in Settings first.'); return; }
-  const scope = id === 'instagram'
-    ? 'instagram_basic,instagram_content_publish,pages_show_list'
-    : 'pages_show_list,pages_read_engagement,pages_manage_posts';
-  const url = 'https://www.facebook.com/v21.0/dialog/oauth?client_id=' + encodeURIComponent(settings.meta) +
-    '&redirect_uri=' + encodeURIComponent(redirectUri()) + '&scope=' + scope + '&response_type=token&state=kp_' + id;
-  window.open(url, '_blank');
-  const tok = prompt('After approving on Facebook, you are redirected back with #access_token=XXXX in the URL.\n\nPaste the access token here:');
-  if (tok) { tokens[id] = { access_token: tok.trim(), expires_at: Date.now() + 3600e3 * 24 * 60 }; store.set('tokens', tokens); renderAccounts(); renderPicker(); renderStats(); }
+  if (id === 'tiktok') return connectTikTok();
+  if (id === 'facebook') return connectFacebook();
+  if (id === 'instagram') return connectInstagram();
 }
 
 /* ---------- YouTube: real GIS connect + real upload ---------- */
 function connectYouTube() {
-  if (!settings.yt) { alert('YouTube Client ID missing — add it in Settings first (Google Cloud Console → YouTube Data API v3 → OAuth client ID).'); return; }
+  if (!settings.yt) { openWizard('youtube'); return; }
   if (typeof google === 'undefined' || !google.accounts) { alert('Google sign-in script did not load. Check your connection and reload the page.'); return; }
   const client = google.accounts.oauth2.initTokenClient({
     client_id: settings.yt,
@@ -251,6 +289,254 @@ async function uploadToYouTube(post) {
     xhr.onerror = () => reject(new Error('YouTube upload network error.'));
     xhr.send(post.file);
   });
+}
+
+/* ---------- 1-minute setup wizard ---------- */
+const WIZARDS = {
+  youtube: {
+    title: 'YouTube Setup — 1 minute, free',
+    consoleUrl: 'https://console.cloud.google.com/apis/credentials',
+    consoleLabel: 'Open Google Cloud Console ↗',
+    keyField: 'yt', keyLabel: 'YouTube OAuth Client ID',
+    steps: [
+      'Upar wala button dabao — Google Cloud Console khulega. Apne Google account se login karo.',
+      'Naya project banao (<b>Create Project</b>), phir <b>YouTube Data API v3</b> enable karo.',
+      '<b>Credentials → Create Credentials → OAuth client ID</b> → Web application select karo.',
+      'Authorised JavaScript origins mein is site ka URL add karo: <code>' + location.origin + location.pathname + '</code>',
+      'Client ID copy karo, neeche paste karo, <b>Save</b> dabao — phir Connect aik click ka kaam hai.'
+    ],
+    note: 'Free quota ≈ 10,000 units/day ≈ 6 video uploads/day. Ye key sirf aapke browser mein save hoti hai.'
+  },
+  tiktok: {
+    title: 'TikTok Setup — 1 minute, free',
+    consoleUrl: 'https://developers.tiktok.com/apps/',
+    consoleLabel: 'Open TikTok Developers ↗',
+    keyField: 'tt', keyLabel: 'TikTok Client Key',
+    steps: [
+      'Upar wala button dabao — TikTok Developers portal khulega. Apne TikTok account se login karo.',
+      '<b>Create an app</b> dabao (free) — app ka naam aur details bharo.',
+      'Products mein <b>Content Posting API</b> add karo — TikTok ki approval chahiye hogi, ye TikTok ka rule hai.',
+      'App settings mein Redirect URI add karo: <code>' + location.origin + location.pathname + '</code>',
+      'App ki <b>Client Key</b> copy karo, neeche paste karo, <b>Save</b> dabao — phir Connect dabao.'
+    ],
+    note: 'Direct posting ke liye TikTok ko aapki app approve karni hoti hai. Approval ke baghair TikTok post nahi karega — dashboard kabhi fake "posted" nahi dikhayega.'
+  },
+  facebook: {
+    title: 'Facebook Setup — 1 minute, free',
+    consoleUrl: 'https://developers.facebook.com/apps/',
+    consoleLabel: 'Open Meta Developers ↗',
+    keyField: 'meta', keyLabel: 'Meta App ID',
+    steps: [
+      'Upar wala button dabao — Meta Developers khulega. Apne Facebook account se login karo.',
+      '<b>Create App</b> dabao (free) — Business type select karo.',
+      'App mein <b>Facebook Login</b> add karo, aur apna Facebook Page is app se link karo.',
+      'App ki <b>App ID</b> copy karo.',
+      'Neeche paste karo, <b>Save</b> dabao — phir Connect dabao, Facebook khud login/allow page kholega.'
+    ],
+    note: 'Videos aapke Facebook Page par post hongi. App ID sirf aapke browser mein save hoti hai.'
+  },
+  instagram: {
+    title: 'Instagram Setup — 1 minute, free',
+    consoleUrl: 'https://developers.facebook.com/apps/',
+    consoleLabel: 'Open Meta Developers ↗',
+    keyField: 'meta', keyLabel: 'Meta App ID',
+    steps: [
+      'Instagram ke liye wahi <b>Meta Developers app</b> use hota hai jo Facebook ka hai — alag app nahi chahiye.',
+      'Instagram app mein apna account <b>Business ya Creator</b> banao (Settings → Account type).',
+      'Meta Business Suite → Settings → Instagram accounts → apna Instagram apne <b>Facebook Page</b> se link karo.',
+      'App ID copy karo (agar Settings mein pehle se hai to skip karo).',
+      'Neeche paste karo, <b>Save</b> dabao — phir Connect Instagram dabao, account khud link ho jayega.'
+    ],
+    note: 'Instagram Reels post karne ke liye Business/Creator account ka Page se linked hona lazmi hai — ye Meta ka rule hai.'
+  }
+};
+let wizardPlatform = null;
+function openWizard(id) {
+  const w = WIZARDS[id];
+  if (!w) return;
+  wizardPlatform = id;
+  $('#wizTitle').textContent = w.title;
+  const c = $('#wizConsole');
+  c.href = w.consoleUrl;
+  c.textContent = w.consoleLabel;
+  $('#wizSteps').innerHTML = w.steps.map(s => '<li>' + s + '</li>').join('');
+  $('#wizKeyLabel').textContent = w.keyLabel;
+  $('#wizKeyInput').value = settings[w.keyField] || '';
+  $('#wizKeyInput').placeholder = w.keyLabel;
+  $('#wizNote').textContent = w.note || '';
+  $('#wizardModal').classList.remove('hidden');
+}
+function closeWizard() { $('#wizardModal').classList.add('hidden'); wizardPlatform = null; }
+function saveWizardKey() {
+  if (!wizardPlatform) return;
+  const w = WIZARDS[wizardPlatform];
+  const v = $('#wizKeyInput').value.trim();
+  if (!v) { alert('Pehle key paste karo — console se copy karke yahan paste karo.'); return; }
+  settings[w.keyField] = v;
+  store.set('settings', settings);
+  loadSettings();
+  const id = wizardPlatform;
+  closeWizard();
+  renderAccounts(); renderPicker(); renderStats();
+  connectPlatform(id); // straight into the one-click connect
+}
+
+/* ---------- Facebook JS SDK: one-click login + Page pick ---------- */
+let fbReadyPromise = null;
+function fbReady() {
+  if (fbReadyPromise) return fbReadyPromise;
+  fbReadyPromise = new Promise((resolve, reject) => {
+    const t0 = Date.now();
+    const check = () => {
+      if (window.FB) return resolve(window.FB);
+      if (Date.now() - t0 > 15000) return reject(new Error('Facebook SDK load nahi hua — internet check karo aur page reload karo.'));
+      setTimeout(check, 200);
+    };
+    check();
+  });
+  return fbReadyPromise;
+}
+async function fbInit() {
+  const FB = await fbReady();
+  FB.init({ appId: settings.meta, cookie: false, xfbml: false, version: 'v21.0' });
+  return FB;
+}
+async function connectFacebook() {
+  if (!settings.meta) { openWizard('facebook'); return; }
+  let FB;
+  try { FB = await fbInit(); }
+  catch (e) { alert(e.message || String(e)); return; }
+  FB.login(resp => {
+    if (!resp || !resp.authResponse) { alert('Facebook login cancel ho gaya ya fail hua — dobara try karo.'); return; }
+    FB.api('/me/accounts', { fields: 'id,name,access_token' }, r => {
+      if (!r || r.error) { alert('Pages load nahi hue: ' + (r && r.error ? r.error.message : 'unknown error')); return; }
+      const pages = (r.data || []);
+      if (!pages.length) { alert('Koi Facebook Page nahi mila — pehle apna Page banao, phir isi Facebook account se dobara Connect dabao.'); return; }
+      if (pages.length === 1) { saveFbPage(pages[0]); return; }
+      fbPendingPages = pages;
+      renderAccounts(); showTab('accounts');
+      alert('Aapke ' + pages.length + ' Pages mile — neeche se apna Page select karo.');
+    });
+  }, { scope: 'pages_show_list,pages_read_engagement,pages_manage_posts,instagram_basic,instagram_content_publish', return_scopes: true });
+}
+function saveFbPage(page) {
+  tokens.facebook = { access_token: page.access_token, pageId: page.id, name: page.name, expires_at: Date.now() + 3600e3 * 24 * 60 };
+  settings.pageId = page.id;
+  store.set('settings', settings);
+  store.set('tokens', tokens);
+  fbPendingPages = null;
+  loadSettings();
+  renderAccounts(); renderPicker(); renderStats();
+  alert('Facebook connected ✔ — ' + page.name);
+  fetchInstagramFromPage(page); // auto-link Instagram if it is attached to this Page
+}
+async function fetchInstagramFromPage(page) {
+  let FB;
+  try { FB = await fbReady(); } catch (e) { return; }
+  FB.api('/' + page.id, { fields: 'instagram_business_account{id,username}' }, r => {
+    const ig = r && r.instagram_business_account;
+    if (ig && ig.id) {
+      igMissingNote = false;
+      tokens.instagram = { access_token: page.access_token, igUserId: ig.id, name: '@' + (ig.username || ig.id), expires_at: Date.now() + 3600e3 * 24 * 60 };
+      settings.igUserId = ig.id;
+      store.set('settings', settings);
+      store.set('tokens', tokens);
+      loadSettings();
+      renderAccounts(); renderPicker(); renderStats();
+    } else {
+      igMissingNote = true;
+      renderAccounts();
+    }
+  });
+}
+async function connectInstagram() {
+  if (!settings.meta) { openWizard('instagram'); return; }
+  if (tokens.facebook && tokens.facebook.pageId) {
+    fetchInstagramFromPage({ id: tokens.facebook.pageId, access_token: tokens.facebook.access_token });
+    alert('Instagram check ho raha hai — agar aapka IG account Page se linked hai to Connected ho jayega, warna fix steps dikhenge.');
+    return;
+  }
+  // No Facebook login yet — one FB login covers both Facebook + Instagram
+  await connectFacebook();
+}
+
+/* ---------- TikTok PKCE: one-click redirect, real token exchange ---------- */
+function b64url(buf) {
+  const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  let s = '';
+  bytes.forEach(b => s += String.fromCharCode(b));
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function randVerifier() {
+  const arr = new Uint8Array(32);
+  crypto.getRandomValues(arr);
+  return b64url(arr);
+}
+async function pkceChallenge(verifier) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+  return b64url(hash);
+}
+async function connectTikTok() {
+  if (!settings.tt) { openWizard('tiktok'); return; }
+  if (!window.crypto || !crypto.subtle || !crypto.getRandomValues) {
+    alert('Is browser mein PKCE support nahi hai — Chrome ya koi latest browser use karo.');
+    return;
+  }
+  const verifier = randVerifier();
+  const challenge = await pkceChallenge(verifier);
+  sessionStorage.setItem('kp_tt_verifier', verifier);
+  const url = 'https://www.tiktok.com/v2/auth/authorize/?client_key=' + encodeURIComponent(settings.tt) +
+    '&scope=user.info.basic,video.upload&response_type=code&redirect_uri=' + encodeURIComponent(redirectUri()) +
+    '&state=kp_tiktok&code_challenge=' + challenge + '&code_challenge_method=S256';
+  location.href = url; // full redirect — TikTok sends ?code= back to this page
+}
+async function handleOAuthReturn() {
+  const q = new URLSearchParams(location.search);
+  const code = q.get('code');
+  const state = q.get('state');
+  const err = q.get('error');
+  if (err) {
+    history.replaceState({}, '', location.pathname);
+    alert('TikTok ne allow nahi kiya: ' + err + (q.get('error_description') ? ' — ' + q.get('error_description') : ''));
+    return;
+  }
+  if (!code || state !== 'kp_tiktok') return;
+  history.replaceState({}, '', location.pathname); // clean the URL, keep the code out of history
+  const verifier = sessionStorage.getItem('kp_tt_verifier');
+  if (!verifier) {
+    store.set('ttPendingCode', code);
+    store.set('ttCORS', false);
+    showTab('accounts');
+    alert('TikTok se code mil gaya, lekin browser ne PKCE verifier save nahi rakha. Accounts tab mein code aur fallback steps dikh rahe hain.');
+    return;
+  }
+  try {
+    const r = await fetch('https://open.tiktokapis.com/v2/oauth/token/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_key: settings.tt, code, grant_type: 'authorization_code',
+        redirect_uri: redirectUri(), code_verifier: verifier
+      })
+    });
+    const j = await r.json();
+    if (!r.ok || j.error) throw new Error('TikTok: ' + (j.error_description || j.error || ('HTTP ' + r.status)));
+    if (!j.access_token) throw new Error('TikTok ne access_token nahi diya: ' + JSON.stringify(j).slice(0, 200));
+    tokens.tiktok = { access_token: j.access_token, open_id: j.open_id || '', name: j.open_id ? 'TikTok · ' + j.open_id : 'TikTok', expires_at: Date.now() + (j.expires_in || 86400) * 1000 };
+    store.set('tokens', tokens);
+    store.set('ttPendingCode', null); store.set('ttCORS', false);
+    sessionStorage.removeItem('kp_tt_verifier');
+    renderAccounts(); renderPicker(); renderStats(); showTab('accounts');
+    alert('TikTok connected ✔');
+  } catch (e) {
+    // Browser blocks this call (CORS) in most cases — TikTok's token endpoint
+    // does not send Access-Control-Allow-Origin. Keep the code + verifier and
+    // show the honest manual fallback instead of faking a connection.
+    store.set('ttPendingCode', code);
+    store.set('ttCORS', true);
+    renderAccounts(); renderPicker(); renderStats(); showTab('accounts');
+    alert('TikTok se code mil gaya ✔, lekin browser ne token exchange block kar diya (CORS). Accounts tab mein fallback steps dikh rahe hain — wahan se token paste karo.');
+  }
 }
 
 /* ---------- other platforms: real API attempts, honest failures ---------- */
@@ -423,4 +709,8 @@ function renderStats() {
 }
 
 /* ---------- init ---------- */
+$('#wizardClose').addEventListener('click', closeWizard);
+$('#wizardModal').addEventListener('click', e => { if (e.target.id === 'wizardModal') closeWizard(); });
+$('#wizSave').addEventListener('click', saveWizardKey);
+handleOAuthReturn(); // TikTok sends ?code= back to this page after Allow
 renderPicker(); renderAccounts(); renderQueue(); renderStats(); loadSettings();
