@@ -25,7 +25,7 @@
   var tools = [
     ["React", "Frontend", "react-original.svg", ""], ["Next.js", "Framework", "nextjs-original.svg", "dark-invert"], ["Three.js", "3D WebGL", "threejs-original.svg", "dark-invert"],
     ["Tailwind CSS", "Styling", "tailwindcss-original.svg", ""], ["JavaScript", "ES6+ tooling", "javascript-original.svg", ""], ["Node.js", "Backend", "nodejs-original.svg", ""],
-    ["VS Code", "Editor", "vscode-original.svg", ""], ["Laravel", "PHP backend", "laravel-original.svg", ""], ["GitHub", "Code & Pages", "github-original.svg", "dark-invert"]
+    ["VS Code", "Editor", "vscode-original.svg", ""], ["Laravel", "PHP backend", "laravel-original.svg", ""], ["Git", "Version control", "git-original.svg", ""]
   ];
   function card(item) {
     var d = document.createElement("div");
@@ -36,35 +36,6 @@
   langs.forEach(function (l) { $("#langGrid").appendChild(card(l)); });
   tools.forEach(function (t) { $("#toolGrid").appendChild(card(t)); });
 
-  // Projects with category filter ("Pick a category")
-  var projects = [
-    { t: "K-Study Web", d: "Offline-first English learning & study app with Urdu support.", built: "Built: React PWA — works offline, tracks progress on-device.", tags: ["React", "PWA", "EdTech"], cat: "apps", url: "https://k-studyapp.vercel.app/", ini: "K" },
-    { t: "Vantique Noire Perfumes", d: "Luxury fragrance e-commerce storefront with curated collections.", built: "Built: React storefront — Royal Oud, Ocean Breeze, Amber Touch, Midnight.", tags: ["React", "E-Commerce", "Luxury"], cat: "ecommerce", url: "https://vantique-noire-perfumes.vercel.app/", ini: "V" },
-    { t: "Apna Kitchen", d: "Restaurant & cloud-kitchen app — menu, cart and live ordering.", built: "Built: full-stack food app — smart cart, table & delivery ordering.", tags: ["Full-Stack", "FoodTech"], cat: "apps", url: "https://bykashif.site", ini: "A" },
-    { t: "Naxora Store", d: "High-precision luxury timepiece e-commerce experience.", built: "Built: luxury watch store — tactile product views, smooth checkout.", tags: ["E-Commerce", "Luxury UI"], cat: "ecommerce", url: "https://bykashif.site", ini: "N" },
-    { t: "PK77JOB", d: "Job-discovery platform connecting talent with verified employers.", built: "Built: job portal — fast role filtering, clean applications.", tags: ["Full-Stack", "Search"], cat: "web", url: "https://bykashif.site", ini: "P" },
-    { t: "Scam Detector App", d: "Android app that scores any message — OTP, urgency, fake links — as SCAM, SUSPICIOUS or SAFE, fully offline.", built: "Built: Android APK (Kotlin) — offline scam engine, Safe Word, NCCIA 1799 reporting.", tags: ["Android", "Kotlin", "Cyber Safety"], cat: "apps", url: "https://bykashif.site", ini: "S" }
-  ];
-  var grid = $("#projGrid");
-  function render(filter) {
-    grid.innerHTML = "";
-    projects.filter(function (p) { return filter === "all" || p.cat === filter; }).forEach(function (p) {
-      var a = document.createElement("a");
-      a.className = "pc"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
-      a.innerHTML = '<div class="th"><span class="th-t">' + p.ini + '</span></div><div class="bd"><h3>' + p.t + '</h3><p>' + p.d + '</p><p class="built">' + (p.built || "") + '</p><div class="tags">' +
-        p.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("") +
-        '</div><span class="open">Open live site &rarr;</span></div>';
-      grid.appendChild(a);
-    });
-  }
-  render("all");
-  $$("#filters .fbtn").forEach(function (b) {
-    b.addEventListener("click", function () {
-      $$("#filters .fbtn").forEach(function (x) { x.classList.remove("on"); });
-      b.classList.add("on");
-      render(b.getAttribute("data-f"));
-    });
-  });
 
   // Header shrink + scroll progress + nav indicator
   var top = $("#top"), bar = $("#bar"), links = $$("#links a"), ind = $("#ind");
@@ -80,7 +51,7 @@
     var h = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
     var cur = links[0];
-    ["home", "about", "skills", "experience", "channels", "projects", "contact"].forEach(function (id, i) {
+    ["home", "about", "skills", "experience", "channels", "contact"].forEach(function (id, i) {
       var el = document.getElementById(id);
       if (el && el.getBoundingClientRect().top <= 120) cur = links[i] || cur;
     });
