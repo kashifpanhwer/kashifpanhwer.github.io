@@ -7,9 +7,11 @@
 <title>KASHIF POSTER — Post Once, Everywhere | Kashif Cyberx</title>
 <meta name="description" content="Upload one video with one caption and post it to YouTube, TikTok, Facebook and Instagram.">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="fb-root"></div>
 <header class="topbar">
   <div class="wrap topbar-in">
     <div class="brand"><span class="gt">&gt;_</span> KASHIF <span class="purple">POSTER</span></div>
@@ -131,6 +133,21 @@
 
   <footer class="foot">© 2026 KASHIF POSTER · by Kashif Cyberx · Post Once, Everywhere. · No backend — your data never leaves your browser.</footer>
 </main>
+
+<!-- ============ 1-MINUTE SETUP WIZARD ============ -->
+<div id="wizardModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-x" id="wizardClose" aria-label="Close">✕</button>
+    <h2 id="wizTitle">Setup</h2>
+    <p id="wizSub" class="muted sm">Free, one time — sirf aik dafa karna hai. Phir Connect aik click ka kaam hai.</p>
+    <a id="wizConsole" class="btn primary big" href="#" target="_blank" rel="noopener">Open official console ↗</a>
+    <ol id="wizSteps" class="wiz-steps"></ol>
+    <label class="lbl" id="wizKeyLabel" for="wizKeyInput">Key</label>
+    <input id="wizKeyInput" type="text" autocomplete="off">
+    <button class="btn primary big" id="wizSave">Save &amp; Continue to Connect →</button>
+    <p class="muted sm mt" id="wizNote"></p>
+  </div>
+</div>
 
 <script src="script.js"></script>
 </body>
