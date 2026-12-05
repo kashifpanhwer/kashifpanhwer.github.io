@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/poster/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KASHIF POSTER — Post Once, Everywhere | Kashif Cyberx</title>
+<meta name="description" content="Upload one video with one caption and post it to YouTube, TikTok, Facebook and Instagram.">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="gt">&gt;_</span> KASHIF <span class="purple">POSTER</span></div>
+    <nav class="topnav">
+      <button class="navbtn active" data-tab="composer">Composer</button>
+      <button class="navbtn" data-tab="accounts">Accounts</button>
+      <button class="navbtn" data-tab="queue">Queue &amp; History</button>
+      <button class="navbtn" data-tab="settings">Settings</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Post Once, <span class="purple">Everywhere.</span></h1>
+    <p>One video, one caption — YouTube, TikTok, Facebook &amp; Instagram. Free, no backend, your accounts stay yours.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><b id="stTotal">0</b><span>Total posts</span></div>
+    <div class="stat"><b id="stConnected">0 / 4</b><span>Platforms connected</span></div>
+    <div class="stat"><b id="stScheduled">0</b><span>Scheduled</span></div>
+    <div class="stat"><b id="stWaiting">0</b><span>Waiting for connection</span></div>
+  </section>
+
+  <!-- ============ COMPOSER ============ -->
+  <section id="tab-composer" class="tab active">
+    <div class="grid2">
+      <div class="card">
+        <h2>1 · Your video</h2>
+        <div id="dropZone" class="drop">
+          <div class="drop-ic">🎬</div>
+          <p><b>Drop your video here</b> or click to choose</p>
+          <p class="muted">MP4 / MOV / WebM · up to 2 GB in browser</p>
+          <input type="file" id="videoInput" accept="video/*" hidden>
+        </div>
+        <div id="videoPreview" class="vprev hidden">
+          <video id="previewVideo" controls playsinline></video>
+          <div class="vmeta">
+            <div><b id="vName">—</b></div>
+            <div class="muted"><span id="vSize">—</span> · <span id="vDur">—</span> · <span id="vRes">—</span></div>
+            <button class="btn ghost sm" id="removeVideo">Remove video</button>
+          </div>
+        </div>
+        <label class="lbl" for="vidTitle">Video title <span class="muted">(YouTube)</span></label>
+        <input id="vidTitle" type="text" placeholder="e.g. WhatsApp OTP Scam — 6 Digit Code Mat Do" maxlength="100">
+        <label class="lbl" for="caption">Caption <span class="muted">(all platforms)</span></label>
+        <textarea id="caption" rows="4" maxlength="2200" placeholder="Write your caption… #CyberSecurity #KashifCyberx"></textarea>
+        <div class="count"><span id="capCount">0</span> / 2200 characters</div>
+        <label class="lbl" for="hashInput">Hashtags</label>
+        <div class="hashrow">
+          <input id="hashInput" type="text" placeholder="Type a hashtag, press Enter">
+          <div id="hashChips" class="chips"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2 · Where to post</h2>
+        <div id="platformPick"></div>
+        <p class="muted sm">Only connected platforms can be selected. Connect a platform from the Accounts tab first.</p>
+        <h2 class="mt">3 · Post or schedule</h2>
+        <div class="schedrow">
+          <label class="radio"><input type="radio" name="when" value="now" checked> Post now</label>
+          <label class="radio"><input type="radio" name="when" value="later"> Schedule</label>
+          <input type="datetime-local" id="schedTime" class="hidden">
+        </div>
+        <button class="btn primary big" id="postBtn">🚀 Post to selected platforms</button>
+        <div id="postMsg" class="postmsg"></div>
+        <div class="note">
+          <b>Honest note:</b> posting only works on platforms you have connected with your own free
+          developer credentials (see Accounts). Nothing is ever faked as "posted" — if a platform is
+          not connected, the post is saved as <b>Waiting for connection</b>, never as Posted.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACCOUNTS ============ -->
+  <section id="tab-accounts" class="tab">
+    <p class="lead">Connect each platform once with your own free account. Your tokens stay in <b>your</b> browser (localStorage) — nothing is sent to any server of ours, because there is no server.</p>
+    <div class="grid2" id="accountCards"></div>
+  </section>
+
+  <!-- ============ QUEUE ============ -->
+  <section id="tab-queue" class="tab">
+    <div class="card">
+      <div class="qhead"><h2>Queue &amp; History</h2><button class="btn ghost sm" id="clearHistory">Clear history</button></div>
+      <div id="queueList" class="qlist"></div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="tab-settings" class="tab">
+    <div class="card">
+      <h2>Your free developer credentials</h2>
+      <p class="muted">All of these are <b>free</b>. They belong to you, live only in this browser, and are needed before the real connect buttons can work.</p>
+      <label class="lbl" for="setYt">YouTube — Google OAuth Client ID</label>
+      <input id="setYt" type="text" placeholder="xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com">
+      <label class="lbl" for="setTt">TikTok — Client Key</label>
+      <input id="setTt" type="text" placeholder="TikTok developer app client key">
+      <label class="lbl" for="setMeta">Meta — App ID (Facebook + Instagram)</label>
+      <input id="setMeta" type="text" placeholder="Meta developer app ID">
+      <label class="lbl" for="setPageId">Facebook — Page ID <span class="muted">(find it on your Page → About, or via Graph API /me/accounts)</span></label>
+      <input id="setPageId" type="text" placeholder="e.g. 123456789012345">
+      <label class="lbl" for="setIg">Instagram — Instagram User ID <span class="muted">(Business/Creator account ID from the Graph API)</span></label>
+      <input id="setIg" type="text" placeholder="e.g. 17841400008460056">
+      <button class="btn primary" id="saveSettings">Save settings</button>
+      <span id="saveMsg" class="muted"></span>
+      <div class="note mt">
+        <b>How to get them (free, one time):</b>
+        <ol>
+          <li><b>YouTube:</b> Google Cloud Console → new project → enable <i>YouTube Data API v3</i> → Credentials → OAuth client ID (Web) → add <code>http://localhost</code> and this site's URL as authorised origins → paste the Client ID above. Free quota ≈ 6 uploads/day.</li>
+          <li><b>TikTok:</b> developers.tiktok.com → create app → request <i>Content Posting API</i> access → TikTok must approve the app → paste Client Key above.</li>
+          <li><b>Meta:</b> developers.facebook.com → create app → add Facebook Login + Instagram Graph API → connect your Facebook Page and an Instagram Business/Creator account → paste App ID above.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">© 2026 KASHIF POSTER · by Kashif Cyberx · Post Once, Everywhere. · No backend — your data never leaves your browser.</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
