@@ -37,6 +37,50 @@
   tools.forEach(function (t) { $("#toolGrid").appendChild(card(t)); });
 
 
+
+  // Projects — REAL projects only. No live links on cards (user: no live links).
+  // Images: K-Study = real app icon fetched from the live K-Study site;
+  // Vantique = real hero photo fetched from the live Vantique site;
+  // the other four = designed preview cards with the project's own name/branding
+  // (no standalone site exists for them, no Pinterest/stock photos, no fake screenshots).
+  var projects = [
+    { name: "K-Study Web", cat: "apps", img: "images/projects/kstudy-icon.webp", fit: "contain",
+      built: "Offline-first English learning app", tags: ["Next.js", "Offline-first", "PWA"] },
+    { name: "Vantique Noire Perfumes", cat: "ecommerce", img: "images/projects/vantique-hero.webp", fit: "cover",
+      built: "Luxury perfume storefront", tags: ["Next.js", "E-Commerce", "Luxury UI"] },
+    { name: "Apna Kitchen", cat: "websites", img: "images/projects/apna-kitchen.webp", fit: "cover",
+      built: "Food & restaurant website", tags: ["Website", "Restaurant", "Menu"] },
+    { name: "Naxora Store", cat: "ecommerce", img: "images/projects/naxora.webp", fit: "cover",
+      built: "Luxury watches store", tags: ["E-Commerce", "Watches", "Storefront"] },
+    { name: "PK77JOB", cat: "websites", img: "images/projects/pk77job.webp", fit: "cover",
+      built: "Jobs portal website", tags: ["Website", "Jobs", "Portal"] },
+    { name: "Scam Detector App", cat: "apps", img: "images/projects/scam-detector.webp", fit: "cover",
+      built: "Offline scam-checker app with Safe Word & NCCIA 1799 reporting", tags: ["Android", "Offline", "Cyber Safety"] }
+  ];
+  var projGrid = $("#projGrid");
+  function renderProjects(filter) {
+    if (!projGrid) return;
+    projGrid.innerHTML = "";
+    projects.forEach(function (pr) {
+      if (filter && filter !== "all" && pr.cat !== filter) return;
+      var d = document.createElement("article");
+      d.className = "pc";
+      d.innerHTML = '<div class="th"><img src="' + pr.img + '" alt="' + pr.name + ' preview" loading="lazy" class="fit-' + pr.fit + '"></div>'
+        + '<div class="bd"><h3>' + pr.name + '</h3>'
+        + '<p class="built">Built: ' + pr.built + '</p>'
+        + '<div class="tags">' + pr.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("") + "</div></div>";
+      projGrid.appendChild(d);
+    });
+  }
+  renderProjects("all");
+  $$("#projFilters .fbtn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$("#projFilters .fbtn").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      renderProjects(b.getAttribute("data-f"));
+    });
+  });
+
   // Header shrink + scroll progress + nav indicator
   var top = $("#top"), bar = $("#bar"), links = $$("#links a"), ind = $("#ind");
   function moveInd(el) {
@@ -51,7 +95,7 @@
     var h = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
     var cur = links[0];
-    ["home", "about", "skills", "experience", "channels", "contact"].forEach(function (id, i) {
+    ["home", "about", "skills", "projects", "experience", "channels", "contact"].forEach(function (id, i) {
       var el = document.getElementById(id);
       if (el && el.getBoundingClientRect().top <= 120) cur = links[i] || cur;
     });
