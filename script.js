@@ -95,7 +95,7 @@
     var h = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
     var cur = links[0];
-    ["home", "about", "skills", "projects", "experience", "channels", "contact"].forEach(function (id, i) {
+    ["home", "about", "skills", "projects", "gallery", "experience", "channels", "contact"].forEach(function (id, i) {
       var el = document.getElementById(id);
       if (el && el.getBoundingClientRect().top <= 120) cur = links[i] || cur;
     });
@@ -135,6 +135,42 @@
     try { localStorage.setItem("kp-theme", next); } catch (e) {}
   });
 
+  // Gallery lightbox — tap a photo to open it bigger; ✕ / backdrop / Esc closes
+  var galItems = $$(".gal-item");
+  var lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap"), lbIdx = 0;
+  function lbShow(i) {
+    if (!galItems.length || !lb) return;
+    lbIdx = (i + galItems.length) % galItems.length;
+    var img = galItems[lbIdx].querySelector("img");
+    var cap = galItems[lbIdx].querySelector("figcaption b");
+    lbImg.src = img.getAttribute("src");
+    lbImg.alt = img.getAttribute("alt") || "";
+    lbCap.textContent = cap ? cap.textContent : "";
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function lbHide() {
+    if (!lb) return;
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  galItems.forEach(function (item, i) {
+    item.addEventListener("click", function () { lbShow(i); });
+  });
+  var lbClose = $("#lbClose"), lbPrev = $("#lbPrev"), lbNext = $("#lbNext");
+  if (lbClose) lbClose.addEventListener("click", lbHide);
+  if (lbPrev) lbPrev.addEventListener("click", function (e) { e.stopPropagation(); lbShow(lbIdx - 1); });
+  if (lbNext) lbNext.addEventListener("click", function (e) { e.stopPropagation(); lbShow(lbIdx + 1); });
+  if (lb) lb.addEventListener("click", function (e) { if (e.target === lb) lbHide(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb || !lb.classList.contains("open")) return;
+    if (e.key === "Escape") lbHide();
+    if (e.key === "ArrowLeft") lbShow(lbIdx - 1);
+    if (e.key === "ArrowRight") lbShow(lbIdx + 1);
+  });
+
   // Card mouse-glow, like the reference
   document.addEventListener("mousemove", function (e) {
     var c = e.target.closest && e.target.closest(".card,.pc");
@@ -144,3 +180,12 @@
     c.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
   });
 })();
+
+// Code protection — deterrent only (client-side code can never be 100% uncopyable)
+document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "F12") { e.preventDefault(); return; }
+  if ((e.ctrlKey || e.metaKey) && ["u", "s", "p"].indexOf(e.key.toLowerCase()) !== -1) { e.preventDefault(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].indexOf(e.key.toLowerCase()) !== -1) { e.preventDefault(); }
+});
+document.addEventListener("dragstart", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
