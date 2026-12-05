@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/portfolio-3d/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashif Panhwer — Full-Stack Web Developer &amp; Cyber Security Specialist | 3D Portfolio</title>
+<meta name="description" content="Kashif Panhwer (Mr Kashif) — Full-Stack Web Developer, Cyber Security Specialist and Three.js 3D Engineer from Mirpurkhas, Sindh, Pakistan. Web apps, e-commerce, secure backends and 3D web experiences.">
+<meta property="og:title" content="Kashif Panhwer — Full-Stack Web Developer & Cyber Security Specialist">
+<meta property="og:description" content="Modern websites, secure backends, luxury e-commerce and 3D web experiences — built in Mirpurkhas, Sindh, for the world.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bykashif.site">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236D28FF'/><text x='50' y='70' font-size='56' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>K</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Kashif Panhwer","alternateName":["Mr Kashif","Kashif Cyberx"],"jobTitle":"Full-Stack Web Developer & Cyber Security Specialist","address":{"@type":"PostalAddress","addressLocality":"Mirpurkhas","addressRegion":"Sindh","addressCountry":"PK"},"url":"https://bykashif.site","sameAs":["https://www.tiktok.com/@kashifcyberx"]}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap tw">
+    <a class="logo" href="#home"><span class="logo-mark">K</span> Kashif Panhwer</a>
+    <nav class="links" id="links" aria-label="Main navigation">
+      <a href="#home" class="on">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn sm p" href="https://wa.me/923162563671" target="_blank" rel="noopener">Hire Me</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div id="bar"></div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <canvas id="scene3d" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="txt reveal">
+      <span class="pill"><span class="dot"></span> Open to collaborate</span>
+      <h1>Kashif <span class="grad">Panhwer</span></h1>
+      <div class="role" id="role">Full-Stack Web Developer</div>
+      <p class="d">Full-Stack Web Developer &amp; Cyber Security Specialist from Mirpurkhas, Sindh — building modern websites, secure backends and 3D web experiences. Founder of Kashif Cyberx.</p>
+      <p class="tagline">“Take time to IMPROVE, but don't waste time to PROVE.”</p>
+      <div class="btns">
+        <a class="btn p" href="#projects">View Projects</a>
+        <a class="btn wa" href="https://wa.me/923162563671" target="_blank" rel="noopener">WhatsApp Me</a>
+      </div>
+      <div class="hero-mini">
+        <span><b>149</b> GitHub repos</span>
+        <span><b>4,101</b> TikTok followers</span>
+        <span><b>6</b> Real projects</span>
+      </div>
+    </div>
+    <div class="pic reveal" style="--d:120ms">
+      <div class="tilt-card" id="heroTilt">
+        <div class="tilt-inner">
+          <img src="images/kashif-hero.webp" alt="Kashif Panhwer — portrait" loading="eager">
+        </div>
+        <div class="tilt-badge"><span class="bd-dot"></span> Available for work</div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#about" aria-label="Scroll to About">Scroll ↓</a>
+</section>
+
+<!-- STATS -->
+<section class="stats-band" aria-label="Numbers">
+  <div class="wrap stats-grid">
+    <div class="stat reveal"><b><span class="count" data-to="149">0</span></b><span>GitHub Repos</span></div>
+    <div class="stat reveal" style="--d:80ms"><b><span class="count" data-to="6">0</span></b><span>Real Projects</span></div>
+    <div class="stat reveal" style="--d:160ms"><b><span class="count" data-to="4">0</span></b><span>Android Apps</span></div>
+    <div class="stat reveal" style="--d:240ms"><b><span class="count" data-to="4101">0</span></b><span>TikTok Followers</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about reveal">
+    <span class="kicker">About me</span>
+    <h2>Developer by craft,<br>guardian by instinct.</h2>
+    <div class="about-grid">
+      <div class="about-pic tilt-card" data-tilt><div class="tilt-inner"><img src="images/kashif-founder.webp" alt="Kashif Panhwer — founder portrait" loading="lazy"></div></div>
+      <div class="about-txt">
+        <p>I'm Kashif Panhwer — people call me Mr Kashif — a full-stack web developer from Mirpurkhas, Sindh, Pakistan. I build websites, apps and online stores, and I make sure they're secure from day one — that's my other half, cyber security.</p>
+        <p>On TikTok as @kashifcyberx I explain real scams and cyber attacks in Roman Urdu, so ordinary people in Pakistan don't fall for them. My work so far: K-Study Web, an offline-first English learning app; Vantique Noire, a luxury perfume store; Apna Kitchen, Naxora watches and PK77JOB. I also build 3D web experiences with Three.js. Projects start at $29 — no hidden charges, no jargon, just a website that works fast and stays safe.</p>
+        <ul class="about-list">
+          <li><b>Based in</b> Mirpurkhas, Sindh, Pakistan</li>
+          <li><b>Focus</b> Web · Apps · E-Commerce · Cyber Security · 3D Web</li>
+          <li><b>Starting at</b> $29 — no hidden charges</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="tint">
+  <div class="wrap reveal">
+    <span class="kicker">Skills</span>
+    <h2>What I build with</h2>
+    <p class="sub">Languages I write code in — and the tools I build with, every day.</p>
+    <h3 class="mini-h">Languages</h3>
+    <div class="grid" id="langGrid"></div>
+    <h3 class="mini-h">Tools</h3>
+    <div class="grid" id="toolGrid"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap reveal">
+    <span class="kicker">Projects</span>
+    <h2>Real work, real businesses</h2>
+    <p class="sub">Pick a category — every project below is real work, no mockups, no filler.</p>
+    <div class="filters" id="projFilters">
+      <button class="fbtn on" data-f="all">All</button>
+      <button class="fbtn" data-f="websites">Websites</button>
+      <button class="fbtn" data-f="ecommerce">E-Commerce</button>
+      <button class="fbtn" data-f="apps">Apps</button>
+    </div>
+    <div class="pg" id="projGrid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="tint">
+  <div class="wrap reveal">
+    <span class="kicker">Gallery</span>
+    <h2>Real moments</h2>
+    <p class="sub">Tap a photo to view it bigger.</p>
+    <div class="gal-grid">
+      <figure class="gal-item tilt-card" data-tilt data-full="images/kashif-hero.webp" data-cap="Amber Studio — Studio portrait">
+        <div class="gal-th"><img src="images/kashif-hero.webp" alt="Kashif Panhwer — amber studio portrait" loading="lazy"></div>
+        <figcaption><b>Amber Studio</b><span>Studio portrait</span></figcaption>
+      </figure>
+      <figure class="gal-item tilt-card" data-tilt data-full="images/kashif-founder.webp" data-cap="Founder — Portrait">
+        <div class="gal-th"><img src="images/kashif-founder.webp" alt="Kashif Panhwer — founder portrait" loading="lazy"></div>
+        <figcaption><b>Founder</b><span>Portrait</span></figcaption>
+      </figure>
+      <figure class="gal-item tilt-card" data-tilt data-full="images/gallery/kashif-luxury-editorial.webp" data-cap="Editorial Gold — Window-light editorial">
+        <div class="gal-th"><img src="images/gallery/kashif-luxury-editorial.webp" alt="Kashif Panhwer — editorial portrait in warm window light" loading="lazy"></div>
+        <figcaption><b>Editorial Gold</b><span>Window-light editorial</span></figcaption>
+      </figure>
+      <figure class="gal-item tilt-card" data-tilt data-full="images/gallery/kashif-hero-cutout.webp" data-cap="Studio Portrait — Blazer cutout">
+        <div class="gal-th"><img src="images/gallery/kashif-hero-cutout.webp" alt="Kashif Panhwer — studio portrait in a blazer" loading="lazy"></div>
+        <figcaption><b>Studio Portrait</b><span>Blazer cutout</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap reveal">
+    <span class="kicker">Contact</span>
+    <h2>Let's work together</h2>
+    <p class="sub">Have a project or an idea? Message me — I reply fast.</p>
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <a class="ccard wa" href="https://wa.me/923162563671" target="_blank" rel="noopener">
+          <span class="cc-ic">✆</span>
+          <div><b>WhatsApp</b><span>+92 316 2563671</span></div>
+          <span class="cc-arrow">→</span>
+        </a>
+        <a class="ccard" href="mailto:kashifpanhwe@gmail.com">
+          <span class="cc-ic">@</span>
+          <div><b>Email</b><span>kashifpanhwe@gmail.com</span></div>
+          <span class="cc-arrow">→</span>
+        </a>
+        <a class="ccard" href="https://www.tiktok.com/@kashifcyberx" target="_blank" rel="noopener">
+          <span class="cc-ic">♪</span>
+          <div><b>TikTok</b><span>@kashifcyberx · 4,101 followers</span></div>
+          <span class="cc-arrow">→</span>
+        </a>
+        <div class="ccard static">
+          <span class="cc-ic">⌖</span>
+          <div><b>Location</b><span>Mirpurkhas, Sindh, Pakistan</span></div>
+        </div>
+      </div>
+      <form class="cform" id="contactForm" novalidate>
+        <label>Name<input type="text" id="fName" placeholder="Your name" required></label>
+        <p class="err" id="eName"></p>
+        <label>Email<input type="email" id="fEmail" placeholder="you@example.com" required></label>
+        <p class="err" id="eEmail"></p>
+        <label>Subject<input type="text" id="fSubject" placeholder="Website, app, store…"></label>
+        <p class="err" id="eSubject"></p>
+        <label>Message<textarea id="fMsg" rows="4" placeholder="Tell me about your project…" required></textarea></label>
+        <p class="err" id="eMsg"></p>
+        <button class="btn p big" type="submit">Send Message</button>
+        <p class="form-ok" id="formOk" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="fcol">
+      <b>Kashif Panhwer</b>
+      <p>Full-stack web, app &amp; cyber security development from Mirpurkhas, Sindh, Pakistan.</p>
+      <p><a href="mailto:kashifpanhwe@gmail.com">kashifpanhwe@gmail.com</a></p>
+    </div>
+    <div class="fcol">
+      <b>Work</b>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#gallery">Gallery</a>
+      <a href="https://bykashif.site" target="_blank" rel="noopener">bykashif.site</a>
+    </div>
+    <div class="fcol">
+      <b>Connect</b>
+      <a href="https://www.tiktok.com/@kashifcyberx" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://wa.me/923162563671" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://bykashif.site" target="_blank" rel="noopener">bykashif.site</a>
+    </div>
+  </div>
+  <p class="copy">© 2026 Kashif Panhwer · Mirpurkhas, Sindh, Pakistan · <a href="#home">Back to top</a></p>
+</footer>
+
+<!-- Gallery lightbox -->
+<div class="lb" id="lightbox" role="dialog" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <figure class="lb-fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
+</div>
+
+<script src="script.js"></script>
+<script type="module" src="scene3d.js"></script>
+</body>
+</html>
