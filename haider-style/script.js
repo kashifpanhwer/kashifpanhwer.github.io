@@ -9,26 +9,28 @@
   function tick() {
     var word = roles[ri];
     roleEl.textContent = word.slice(0, ci);
-    if (!del) { ci++; if (ci > word.length) { del = true; return setTimeout(tick, 1600); } }
+    if (!del) { ci++; if (ci > word.length) { del = true; return setTimeout(tick, 1400); } }
     else { ci--; if (ci === 0) { del = false; ri = (ri + 1) % roles.length; } }
-    setTimeout(tick, del ? 40 : 70);
+    setTimeout(tick, del ? 40 : 90);
   }
   tick();
 
   // Languages + Tools grids (Kashif's real stack)
+  // Languages — HTML, CSS and JavaScript each get their own drawn brand tile
   var langs = [
-    ["HTML", "Markup"], ["CSS", "Styling"], ["JavaScript", "ES6+"],
-    ["TypeScript", "Typed JS"], ["React", "UI library"], ["Next.js", "Full-stack"],
-    ["Node.js", "Backend"], ["PHP", "Laravel"], ["Python", "Automation"]
+    ["HTML", "Markup", "&lt;/&gt;", "html"], ["CSS", "Styling", "#", "css"], ["JavaScript", "ES6+", "JS", "js"],
+    ["TypeScript", "Typed JS", "TS", "ts"], ["React", "UI library", "R", ""], ["Next.js", "Full-stack", "N", ""],
+    ["Node.js", "Backend", "N", ""], ["PHP", "Laravel", "P", ""], ["Python", "Automation", "Py", ""]
   ];
   var tools = [
-    ["React", "Frontend"], ["Next.js", "Framework"], ["Three.js", "3D WebGL"],
-    ["VS Code", "Editor"], ["Laravel", "PHP backend"], ["GitHub", "Code & Pages"]
+    ["React", "Frontend", "R", ""], ["Next.js", "Framework", "N", ""], ["Three.js", "3D WebGL", "3D", ""],
+    ["Tailwind CSS", "Styling", "T", ""], ["JavaScript", "ES6+ tooling", "JS", "js"], ["Node.js", "Backend", "N", ""],
+    ["VS Code", "Editor", "V", ""], ["Laravel", "PHP backend", "L", ""], ["GitHub", "Code & Pages", "G", ""]
   ];
   function card(item) {
     var d = document.createElement("div");
     d.className = "card";
-    d.innerHTML = '<span class="lg">' + item[0].charAt(0) + '</span><b>' + item[0] + '</b><span class="tagline">' + item[1] + '</span>';
+    d.innerHTML = '<span class="lg ' + (item[3] || "") + '">' + item[2] + '</span><b>' + item[0] + '</b><span class="tagline">' + item[1] + '</span>';
     return d;
   }
   langs.forEach(function (l) { $("#langGrid").appendChild(card(l)); });
@@ -36,12 +38,12 @@
 
   // Projects with category filter ("Pick a category")
   var projects = [
-    { t: "K-Study Web", d: "Offline-first English learning & study app with Urdu support.", tags: ["React", "PWA", "EdTech"], cat: "apps", url: "https://k-studyapp.vercel.app/", ini: "K" },
-    { t: "Vantique Noire Perfumes", d: "Luxury fragrance e-commerce storefront with curated collections.", tags: ["React", "E-Commerce", "Luxury"], cat: "ecommerce", url: "https://vantique-noire-perfumes.vercel.app/", ini: "V" },
-    { t: "Apna Kitchen", d: "Restaurant & cloud-kitchen app — menu, cart and live ordering.", tags: ["Full-Stack", "FoodTech"], cat: "apps", url: "https://bykashif.site", ini: "A" },
-    { t: "Naxora Store", d: "High-precision luxury timepiece e-commerce experience.", tags: ["E-Commerce", "Luxury UI"], cat: "ecommerce", url: "https://bykashif.site", ini: "N" },
-    { t: "PK77JOB", d: "Job-discovery platform connecting talent with verified employers.", tags: ["Full-Stack", "Search"], cat: "web", url: "https://bykashif.site", ini: "P" },
-    { t: "Kashif Official Portfolio", d: "Interactive engineering portfolio — posters, 3D hub and project planner.", tags: ["Next.js", "Three.js"], cat: "web", url: "https://kashif.zone.id/", ini: "K" }
+    { t: "K-Study Web", d: "Offline-first English learning & study app with Urdu support.", built: "Built: React PWA — works offline, tracks progress on-device.", tags: ["React", "PWA", "EdTech"], cat: "apps", url: "https://k-studyapp.vercel.app/", ini: "K" },
+    { t: "Vantique Noire Perfumes", d: "Luxury fragrance e-commerce storefront with curated collections.", built: "Built: React storefront — Royal Oud, Ocean Breeze, Amber Touch, Midnight.", tags: ["React", "E-Commerce", "Luxury"], cat: "ecommerce", url: "https://vantique-noire-perfumes.vercel.app/", ini: "V" },
+    { t: "Apna Kitchen", d: "Restaurant & cloud-kitchen app — menu, cart and live ordering.", built: "Built: full-stack food app — smart cart, table & delivery ordering.", tags: ["Full-Stack", "FoodTech"], cat: "apps", url: "https://bykashif.site", ini: "A" },
+    { t: "Naxora Store", d: "High-precision luxury timepiece e-commerce experience.", built: "Built: luxury watch store — tactile product views, smooth checkout.", tags: ["E-Commerce", "Luxury UI"], cat: "ecommerce", url: "https://bykashif.site", ini: "N" },
+    { t: "PK77JOB", d: "Job-discovery platform connecting talent with verified employers.", built: "Built: job portal — fast role filtering, clean applications.", tags: ["Full-Stack", "Search"], cat: "web", url: "https://bykashif.site", ini: "P" },
+    { t: "Scam Detector App", d: "Android app that scores any message — OTP, urgency, fake links — as SCAM, SUSPICIOUS or SAFE, fully offline.", built: "Built: Android APK (Kotlin) — offline scam engine, Safe Word, NCCIA 1799 reporting.", tags: ["Android", "Kotlin", "Cyber Safety"], cat: "apps", url: "https://bykashif.site", ini: "S" }
   ];
   var grid = $("#projGrid");
   function render(filter) {
@@ -49,7 +51,7 @@
     projects.filter(function (p) { return filter === "all" || p.cat === filter; }).forEach(function (p) {
       var a = document.createElement("a");
       a.className = "pc"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
-      a.innerHTML = '<div class="th"><span class="th-t">' + p.ini + '</span></div><div class="bd"><h3>' + p.t + '</h3><p>' + p.d + '</p><div class="tags">' +
+      a.innerHTML = '<div class="th"><span class="th-t">' + p.ini + '</span></div><div class="bd"><h3>' + p.t + '</h3><p>' + p.d + '</p><p class="built">' + (p.built || "") + '</p><div class="tags">' +
         p.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("") +
         '</div><span class="open">Open live site &rarr;</span></div>';
       grid.appendChild(a);
@@ -67,7 +69,7 @@
   // Copy WhatsApp link
   var copyBtn = $("#copyLink");
   if (copyBtn) copyBtn.addEventListener("click", function () {
-    var link = "https://wa.me/923162563671";
+    var link = "https://whatsapp.com/channel/0029VbDyCO1IiRozzoSWL410";
     function done() { $("#copied").style.display = "block"; setTimeout(function () { $("#copied").style.display = "none"; }, 2000); }
     if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, done); else done();
   });
@@ -82,6 +84,7 @@
   function onScroll() {
     var y = window.scrollY;
     top.classList.toggle("sc", y > 20);
+    bar.classList.toggle("z", y < 8);
     var h = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
     var cur = links[0];
@@ -97,11 +100,29 @@
   links.forEach(function (a) { a.addEventListener("click", function () { moveInd(a); }); });
   onScroll();
 
+  // Parallax blobs, Haider home.js: --py = scrollY*.12, --pp = min(scrollY,600)*-.06
+  var tk = 0;
+  window.addEventListener("scroll", function () {
+    if (tk) return; tk = 1;
+    requestAnimationFrame(function () {
+      tk = 0;
+      document.documentElement.style.setProperty("--py", window.scrollY * 0.12 + "px");
+      document.documentElement.style.setProperty("--pp", Math.min(window.scrollY, 600) * -0.06 + "px");
+    });
+  }, { passive: true });
+
+  // Scroll-reveal, Haider .rvx system (IntersectionObserver, staggered by --d)
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("vis"); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  $$(".rvx").forEach(function (el) { io.observe(el); });
+
   // Theme toggle (persisted)
   var saved = null;
   try { saved = localStorage.getItem("kp-theme"); } catch (e) {}
   if (saved) document.documentElement.setAttribute("data-theme", saved);
   $("#themeBtn").addEventListener("click", function () {
+    var btn = $("#themeBtn"); btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem("kp-theme", next); } catch (e) {}
