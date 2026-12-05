@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/luxe/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE. — Timeless Luxury, Delivered. | by Kashif Cyberx</title>
+<meta name="description" content="LUXE by Kashif Cyberx — premium watches, perfumes and tech. Crafted in Mirpurkhas, worn worldwide. Cash on Delivery across Pakistan.">
+<meta property="og:title" content="LUXE. — Timeless Luxury, Delivered.">
+<meta property="og:description" content="Premium watches, perfumes and tech. Crafted in Mirpurkhas, worn worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap head-in">
+    <a href="#home" class="logo">LUXE<span class="dot">.</span></a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#shop" class="nav-link active">Shop</a>
+      <a href="#collections" class="nav-link">Collections</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search products" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Open cart" title="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="#shop" class="btn btn-gold head-cta">Shop Now</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <div class="wrap">
+      <input type="search" id="searchInput" placeholder="Search watches, perfumes, tech…" aria-label="Search products">
+      <button class="btn btn-gold btn-sm" id="searchGo">Search</button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="rule"></span> LUXE &nbsp;·&nbsp; EST. MIRPURKHAS</p>
+        <h1>Timeless Luxury,<br><em>Delivered.</em></h1>
+        <p class="hero-sub">Watches, perfumes and tech — chosen with taste, crafted to last, and delivered to your door across Pakistan.</p>
+        <div class="hero-btns">
+          <a href="#shop" class="btn btn-gold">Shop the Collection</a>
+          <a href="#about" class="btn btn-outline">Our Story</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>12</strong><span>Curated pieces</span></div>
+          <div><strong>COD</strong><span>Cash on delivery</span></div>
+          <div><strong>Free</strong><span>Delivery over Rs 20,000</span></div>
+        </div>
+      </div>
+      <div class="hero-img reveal">
+        <img src="images/hero.jpg" alt="Gold watch and perfume bottle on black silk — LUXE flat-lay" onerror="this.onerror=null;this.src='images/royal-oud.jpg'">
+        <div class="hero-badge">
+          <span class="hb-title">The LUXE Edit</span>
+          <span class="hb-sub">New season · 12 pieces</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section class="collections" id="collections">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow gold"><span class="rule"></span> Collections</p>
+        <h2>Three worlds, one standard.</h2>
+        <p class="sec-sub">Every collection is edited by hand — nothing ordinary makes the cut.</p>
+      </div>
+      <div class="col-grid">
+        <article class="col-card reveal" data-filter="watches">
+          <img src="images/cat-watches.jpg" alt="Luxury watches collection" loading="lazy">
+          <div class="col-info"><h3>Watches</h3><p>4 pieces · from Rs 18,000</p><span class="col-link">Explore →</span></div>
+        </article>
+        <article class="col-card reveal" data-filter="perfumes">
+          <img src="images/cat-perfumes.jpg" alt="Luxury perfumes collection" loading="lazy">
+          <div class="col-info"><h3>Perfumes</h3><p>4 scents · from Rs 4,500</p><span class="col-link">Explore →</span></div>
+        </article>
+        <article class="col-card reveal" data-filter="tech">
+          <img src="images/cat-tech.jpg" alt="Premium tech collection" loading="lazy">
+          <div class="col-info"><h3>Tech</h3><p>4 pieces · from Rs 6,500</p><span class="col-link">Explore →</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow gold"><span class="rule"></span> The Collection</p>
+        <h2>Shop LUXE.</h2>
+        <p class="sec-sub">Twelve pieces. No filler. Tap any product for a closer look.</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <div class="filters" id="filters" role="group" aria-label="Filter by category">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="watches">Watches</button>
+          <button class="chip" data-filter="perfumes">Perfumes</button>
+          <button class="chip" data-filter="tech">Tech</button>
+        </div>
+        <label class="sort">Sort
+          <select id="sortSelect" aria-label="Sort products by price">
+            <option value="featured">Featured</option>
+            <option value="low">Price: Low → High</option>
+            <option value="high">Price: High → Low</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="no-results" id="noResults" hidden>No products match your search. Try another word.</p>
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-copy reveal">
+        <p class="eyebrow gold"><span class="rule"></span> Our Story</p>
+        <h2>Crafted in Mirpurkhas,<br><em>worn worldwide.</em></h2>
+        <p>LUXE began with a simple idea — that luxury should feel personal. Every watch, scent and device in this collection is chosen by Kashif Panhwer himself: tested, worn, and approved before it ever reaches you.</p>
+        <p>No mass-market filler. No inflated promises. Just honest quality, fair prices, and delivery you can trust — from Mirpurkhas to every city in Pakistan.</p>
+        <div class="about-sign">
+          <span class="sign-name">Kashif Panhwer</span>
+          <span class="sign-role">Founder, LUXE — by Kashif Cyberx</span>
+        </div>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat"><strong>12</strong><span>Curated pieces</span></div>
+        <div class="stat"><strong>100%</strong><span>Authentic quality</span></div>
+        <div class="stat"><strong>COD</strong><span>Pay on delivery</span></div>
+        <div class="stat"><strong>24h</strong><span>Dispatch time</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow gold"><span class="rule"></span> Word of Mouth</p>
+        <h2>What our customers say.</h2>
+      </div>
+      <div class="testi-grid">
+        <figure class="testi-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Kashif Panhwer built our luxury e-commerce storefront with unbelievable speed and attention to detail. His React and Three.js animations gave our brand an international feel!”</blockquote>
+          <figcaption><strong>Ahsan Raza</strong><span>Verified Customer</span></figcaption>
+        </figure>
+        <figure class="testi-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Working with Kashif on our custom web application and AI SEO setup was effortless. Clean backend architecture, top security, and super responsive communication on WhatsApp.”</blockquote>
+          <figcaption><strong>Zainab Ali</strong><span>Verified Customer</span></figcaption>
+        </figure>
+        <figure class="testi-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Best Full-Stack Web Developer from Mirpurkhas, Sindh! K-Study Web and Apna Kitchen show just how polished and fast Kashif's applications are.”</blockquote>
+          <figcaption><strong>Bilal Memon</strong><span>Verified Customer</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="eyebrow gold"><span class="rule"></span> Contact</p>
+        <h2>Questions? Talk to us.</h2>
+        <p class="sec-sub">We reply fast — usually within a few hours.</p>
+      </div>
+      <div class="contact-cards reveal">
+        <a class="contact-card" href="https://wa.me/923162563671" target="_blank" rel="noopener">
+          <strong>WhatsApp</strong><span>+92 316 2563671</span>
+        </a>
+        <a class="contact-card" href="mailto:kashifpanhwe@gmail.com">
+          <strong>Email</strong><span>kashifpanhwe@gmail.com</span>
+        </a>
+        <a class="contact-card" href="https://bykashif.site" target="_blank" rel="noopener">
+          <strong>Website</strong><span>bykashif.site</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <a href="#home" class="logo">LUXE<span class="dot">.</span></a>
+      <p class="foot-tag">Timeless Luxury, Delivered.</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <a href="#shop">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="copy">© 2026 LUXE by Kashif Cyberx. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal" id="quickView" role="dialog" aria-modal="true" aria-labelledby="qvName" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-x" data-close aria-label="Close">✕</button>
+    <img id="qvImg" src="" alt="">
+    <div class="qv-body">
+      <p class="qv-cat" id="qvCat"></p>
+      <h3 id="qvName"></h3>
+      <div class="stars" id="qvStars"></div>
+      <p class="qv-price" id="qvPrice"></p>
+      <p class="qv-desc" id="qvDesc"></p>
+      <div class="qty-row">
+        <label for="qvQty">Quantity</label>
+        <div class="qty">
+          <button type="button" id="qvMinus" aria-label="Decrease quantity">−</button>
+          <span id="qvQty">1</span>
+          <button type="button" id="qvPlus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <button class="btn btn-gold btn-block" id="qvAdd">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="drawer" id="cartDrawer" aria-label="Shopping cart" hidden>
+  <div class="drawer-backdrop" data-close-cart></div>
+  <aside class="drawer-panel">
+    <div class="drawer-head">
+      <h3>Your Cart <span id="drawerCount"></span></h3>
+      <button class="modal-x" data-close-cart aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-empty" id="cartEmpty">
+      <p>Your cart is empty.</p>
+      <p class="muted">Beautiful things await — browse the collection.</p>
+    </div>
+    <div class="drawer-foot" id="cartFoot" hidden>
+      <div class="row"><span>Subtotal</span><strong id="cartSubtotal">Rs 0</strong></div>
+      <div class="row"><span>Delivery</span><strong id="cartDelivery">—</strong></div>
+      <p class="free-note" id="freeNote"></p>
+      <div class="row total"><span>Total</span><strong id="cartTotal">Rs 0</strong></div>
+      <button class="btn btn-gold btn-block" id="checkoutBtn">Checkout →</button>
+    </div>
+  </aside>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle" hidden>
+  <div class="modal-backdrop" data-close-co></div>
+  <div class="modal-card co-card">
+    <button class="modal-x" data-close-co aria-label="Close">✕</button>
+    <div id="coFormWrap">
+      <h3 id="coTitle">Checkout</h3>
+      <p class="muted">Cash on Delivery available across Pakistan.</p>
+      <form id="checkoutForm" novalidate>
+        <label>Full Name
+          <input type="text" id="coName" placeholder="Your full name" required>
+          <small class="err" id="eName"></small>
+        </label>
+        <label>Phone (WhatsApp)
+          <input type="tel" id="coPhone" placeholder="03XX-XXXXXXX" required>
+          <small class="err" id="ePhone"></small>
+        </label>
+        <label>Delivery Address
+          <textarea id="coAddress" rows="2" placeholder="House, street, area" required></textarea>
+          <small class="err" id="eAddress"></small>
+        </label>
+        <label>City
+          <input type="text" id="coCity" placeholder="e.g. Karachi, Lahore, Mirpurkhas" required>
+          <small class="err" id="eCity"></small>
+        </label>
+        <fieldset class="pay">
+          <legend>Payment Method</legend>
+          <label class="pay-opt"><input type="radio" name="pay" value="Cash on Delivery" checked> Cash on Delivery</label>
+          <label class="pay-opt"><input type="radio" name="pay" value="JazzCash"> JazzCash</label>
+          <label class="pay-opt"><input type="radio" name="pay" value="Easypaisa"> Easypaisa</label>
+        </fieldset>
+        <div class="row total"><span>Order Total</span><strong id="coTotal">Rs 0</strong></div>
+        <button type="submit" class="btn btn-gold btn-block">Place Order</button>
+      </form>
+    </div>
+    <div id="coSuccess" hidden>
+      <div class="success-mark">✓</div>
+      <h3>Order Placed!</h3>
+      <p>Thank you for shopping with LUXE.</p>
+      <p class="order-no">Order No: <strong id="orderNo"></strong></p>
+      <p class="muted" id="orderSummary"></p>
+      <a class="btn btn-gold btn-block" id="waOrder" href="#" target="_blank" rel="noopener">Confirm on WhatsApp →</a>
+      <button class="btn btn-outline btn-block" data-close-co>Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
