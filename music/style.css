@@ -117,3 +117,33 @@ footer{border-top:1px solid var(--line);padding:26px 0 30px;color:var(--mu);font
   .p-dl{display:none}
   .p-controls button:not(.p-play){display:none}
 }
+
+/* Urdu Pakistani section */
+.urdu-title{font-size:1.15rem;font-weight:800;color:#c084fc;margin:2px 0 4px;line-height:1.4}
+.sec-sub{color:#9a9ab0;margin:-6px 0 18px;font-size:.95rem}
+
+/* Pakistani Hits — official YouTube embeds */
+.hits-player{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.hits-frame{position:relative;aspect-ratio:16/9;background:#000}
+.hits-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hit-now{padding:12px 16px;font-size:14px;color:var(--mu)}
+.hit-now b{color:#fff}
+.hit-list{display:flex;flex-direction:column;gap:10px}
+.hit-row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;transition:border-color .2s,transform .2s}
+.hit-row:hover{border-color:rgba(168,85,247,.55);transform:translateY(-2px)}
+.hit-row.active{border-color:var(--acc2);background:rgba(109,40,255,.12)}
+.hit-num{font-weight:900;color:var(--mu);font-size:15px;min-width:22px;text-align:center}
+.hit-row.active .hit-num{color:var(--acc2)}
+.hit-thumb{width:96px;height:54px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.hit-info{flex:1;min-width:0}
+.hit-info b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hit-info span{color:var(--mu);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.hit-badge{font-size:11.5px;font-weight:700;color:#d6bfff;background:rgba(109,40,255,.16);border:1px solid rgba(168,85,247,.45);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.hit-play{width:46px;height:46px;flex-shrink:0;border-radius:50%;border:0;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:16px;box-shadow:0 6px 18px rgba(109,40,255,.4)}
+.hit-note{color:var(--mu);font-size:13px;margin-top:14px}
+@media (max-width:640px){
+  .hit-badge{display:none}
+  .hit-thumb{width:72px;height:40px}
+  .hit-row{gap:10px;padding:8px 10px}
+  .hit-info b{font-size:14px}
+}
