@@ -15,22 +15,22 @@
   }
   tick();
 
-  // Languages + Tools grids (Kashif's real stack)
-  // Languages — HTML, CSS and JavaScript each get their own drawn brand tile
+  // Languages + Tools grids (Kashif's real stack) — real official brand logos,
+  // local files in images/logos/ (Devicon), not drawn letter tiles
   var langs = [
-    ["HTML", "Markup", "&lt;/&gt;", "html"], ["CSS", "Styling", "#", "css"], ["JavaScript", "ES6+", "JS", "js"],
-    ["TypeScript", "Typed JS", "TS", "ts"], ["React", "UI library", "R", ""], ["Next.js", "Full-stack", "N", ""],
-    ["Node.js", "Backend", "N", ""], ["PHP", "Laravel", "P", ""], ["Python", "Automation", "Py", ""]
+    ["HTML", "Markup", "html5-original.svg", ""], ["CSS", "Styling", "css3-original.svg", ""], ["JavaScript", "ES6+", "javascript-original.svg", ""],
+    ["TypeScript", "Typed JS", "typescript-original.svg", ""], ["React", "UI library", "react-original.svg", ""], ["Next.js", "Full-stack", "nextjs-original.svg", "dark-invert"],
+    ["Node.js", "Backend", "nodejs-original.svg", ""], ["PHP", "Laravel", "php-original.svg", ""], ["Python", "Automation", "python-original.svg", ""]
   ];
   var tools = [
-    ["React", "Frontend", "R", ""], ["Next.js", "Framework", "N", ""], ["Three.js", "3D WebGL", "3D", ""],
-    ["Tailwind CSS", "Styling", "T", ""], ["JavaScript", "ES6+ tooling", "JS", "js"], ["Node.js", "Backend", "N", ""],
-    ["VS Code", "Editor", "V", ""], ["Laravel", "PHP backend", "L", ""], ["GitHub", "Code & Pages", "G", ""]
+    ["React", "Frontend", "react-original.svg", ""], ["Next.js", "Framework", "nextjs-original.svg", "dark-invert"], ["Three.js", "3D WebGL", "threejs-original.svg", "dark-invert"],
+    ["Tailwind CSS", "Styling", "tailwindcss-original.svg", ""], ["JavaScript", "ES6+ tooling", "javascript-original.svg", ""], ["Node.js", "Backend", "nodejs-original.svg", ""],
+    ["VS Code", "Editor", "vscode-original.svg", ""], ["Laravel", "PHP backend", "laravel-original.svg", ""], ["GitHub", "Code & Pages", "github-original.svg", "dark-invert"]
   ];
   function card(item) {
     var d = document.createElement("div");
     d.className = "card";
-    d.innerHTML = '<span class="lg ' + (item[3] || "") + '">' + item[2] + '</span><b>' + item[0] + '</b><span class="tagline">' + item[1] + '</span>';
+    d.innerHTML = '<span class="lg"><img src="images/logos/' + item[2] + '" alt="' + item[0] + ' logo" loading="lazy" class="' + (item[3] || "") + '"></span><b>' + item[0] + '</b><span class="tagline">' + item[1] + '</span>';
     return d;
   }
   langs.forEach(function (l) { $("#langGrid").appendChild(card(l)); });
@@ -64,14 +64,6 @@
       b.classList.add("on");
       render(b.getAttribute("data-f"));
     });
-  });
-
-  // Copy WhatsApp link
-  var copyBtn = $("#copyLink");
-  if (copyBtn) copyBtn.addEventListener("click", function () {
-    var link = "https://whatsapp.com/channel/0029VbDyCO1IiRozzoSWL410";
-    function done() { $("#copied").style.display = "block"; setTimeout(function () { $("#copied").style.display = "none"; }, 2000); }
-    if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, done); else done();
   });
 
   // Header shrink + scroll progress + nav indicator
