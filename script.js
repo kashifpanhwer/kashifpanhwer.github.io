@@ -130,13 +130,9 @@
   function wake() { if (!raf) raf = requestAnimationFrame(frame); }
   window.addEventListener("scroll", wake, { passive: true });
 
-  /* ---------- scroll reveal — ORIGINAL: alternating side slide + blur ----------
-     threshold 0, rootMargin -8%, stagger --d = min(i,9)*60ms, direction
-     alternates left/right per element order */
+  /* ---------- scroll reveal — FIXED: no sideways movement, just fade + rise ----------
+     threshold 0, rootMargin -8%, stagger --d = min(i,9)*60ms */
   var rv = $$(".rvx");
-  rv.forEach(function (el, i) {
-    el.style.setProperty("--tx", (i % 2 === 0 ? -40 : 40) + "px");
-  });
   var show = function (el) { el.classList.add("vis", "show", "on"); };
   if (!("IntersectionObserver" in window)) rv.forEach(show);
   else {
