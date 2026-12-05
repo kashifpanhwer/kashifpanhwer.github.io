@@ -175,3 +175,19 @@ footer a:hover{text-decoration:underline}
 .card .lg img{width:100%;height:100%;object-fit:contain;display:block}
 [data-theme=dark] .card .lg img.dark-invert{filter:invert(1)}
 @media (prefers-reduced-motion:reduce){.rvx{opacity:1;translate:0;scale:1;transition:none}.blob,.pc .th::after,.pic::before,.pc.ch,.ch-ava.wa{animation:none}}
+
+/* MOBILE ABOUT FIX (must stay LAST in this file — the desktop .about-grid
+   rules above would otherwise override the mobile media query) */
+@media(max-width:760px){
+  .about-grid{display:grid !important;grid-template-columns:1fr !important;gap:20px !important;text-align:center !important}
+  .about-pic{width:min(200px,60vw) !important;justify-self:center !important;margin-inline:auto !important}
+  .about-txt{width:100% !important;min-width:0 !important}
+  .about-txt p{text-align:left !important;width:100% !important;max-width:100% !important}
+  .about{padding-bottom:24px}
+  .pg{grid-template-columns:1fr !important}
+  main{padding-bottom:16px}
+}
+@media(max-width:640px){
+  .about-grid{grid-template-columns:1fr !important}
+  .about-txt p{font-size:1rem}
+}
