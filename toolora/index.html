@@ -5,23 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Toolora — Smart Tools. Simple Solutions. | 100+ Free Online Tools</title>
 <meta name="description" content="Powerful free online tools to simplify your daily tasks. Convert, compress, calculate, generate and create — all in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2316a34a'/><text x='50' y='72' font-size='60' text-anchor='middle' fill='white' font-family='Georgia'>T</text></svg>">
 </head>
 <body>
-<div class="topbar"><span>🚀 <b>New! 100+ Powerful Online Tools – Free Forever!</b></span><span class="follow">Follow Us: <span>▶</span><span>f</span><span>𝕏</span><span>✈</span></span></div>
-<header><div class="nav">
-<div class="logo"><div class="logo-mark">T</div><div><b>TOOLORA</b><small>Smart Tools. Simple Solutions.</small></div></div>
-<nav><a href="#" class="active">🏠 Home</a><a href="#all">🧰 All Tools</a><a href="#popular">⭐ Popular Tools</a><a href="#all">Blog</a><a href="#all">About</a><a href="#contact">Contact</a></nav>
-<button class="icon-btn" id="darkBtn" onclick="toggleDark()" title="Dark mode">☀️</button>
-<button class="admin">👤 Admin</button>
-</div></header>
+<div class="topbar"><span>🚀 <b>New! 100+ Powerful Online Tools – Free Forever!</b></span><span class="follow">Follow Us:
+<a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://x.com" target="_blank" rel="noopener" aria-label="X">𝕏</a><a href="https://telegram.org" target="_blank" rel="noopener" aria-label="Telegram">✈</a></span></div>
 
+<header class="site-header">
+<div class="nav">
+<button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+<a class="logo" href="#"><div class="logo-mark">T</div><div><b>TOOLORA</b><small>Smart Tools. Simple Solutions.</small></div></a>
+<nav id="mainNav" aria-label="Main navigation">
+<a href="#" class="active">🏠 Home</a>
+<a href="#all">🧰 All Tools</a>
+<a href="#popular">⭐ Popular Tools</a>
+<a href="#why">✨ Why Toolora</a>
+<a href="#contact">📩 Contact</a>
+</nav>
+<div class="nav-actions">
+<button class="icon-btn" id="darkBtn" title="Dark mode" aria-label="Toggle dark mode">☀️</button>
+<button class="admin">👤 Admin</button>
+</div>
+</div>
+</header>
+
+<main>
 <div class="hero">
-<div>
+<div class="hero-text">
+<p class="eyebrow">✦ Free Forever &nbsp;•&nbsp; No Signup &nbsp;•&nbsp; 100% Private</p>
 <h1>Everything You Need,<br><span class="grn">All in One Place.</span></h1>
 <p class="sub">Powerful free online tools to simplify your daily tasks. Convert, compress, calculate, generate and create — all in one place.</p>
-<div class="search"><input id="searchInput" placeholder="Search for tools... (e.g. PDF to Word, Image Compressor)"><button onclick="document.getElementById('popular').scrollIntoView({behavior:'smooth'})">Search</button></div>
+<div class="search"><span class="search-icon">🔍</span><input id="searchInput" type="search" placeholder="Search for tools... (e.g. PDF to Word, Image Compressor)" aria-label="Search tools"><button id="searchBtn">Search</button></div>
 <div class="chips"><b>Popular Searches:</b>
 <button class="chip" data-q="PDF Compressor">Compress PDF</button>
 <button class="chip" data-q="Image Resizer">Resize Image</button>
@@ -30,19 +48,25 @@
 <button class="chip" data-q="JPG to PDF">JPG to PDF</button>
 </div>
 </div>
-<div class="hero-img"><img src="assets/hero.webp" alt="Toolora laptop with floating tool icons"><div class="hand">Work Smarter<br>Not Harder!</div></div>
+<div class="hero-img">
+<img src="assets/hero.webp" alt="Toolora laptop with floating tool icons" loading="eager">
+<div class="float-badge b1">📄 PDF</div>
+<div class="float-badge b2">🔳 QR</div>
+<div class="float-badge b3">🖼️ Image</div>
+<div class="hand">Work Smarter<br>Not Harder!</div>
+</div>
 </div>
 
-<div class="stats"><div class="stats-in">
-<div class="stat"><b>🛠️ 100+</b><span>Online Tools</span></div>
-<div class="stat"><b>▦ 10+</b><span>Categories</span></div>
-<div class="stat"><b>⚡ 100%</b><span>Free Tools</span></div>
+<div class="stats reveal"><div class="stats-in">
+<div class="stat"><b><span class="count" data-count="100">0</span>+</b><span>Online Tools</span></div>
+<div class="stat"><b><span class="count" data-count="10">0</span>+</b><span>Categories</span></div>
+<div class="stat"><b><span class="count" data-count="100">0</span>%</b><span>Free Tools</span></div>
 <div class="stat"><b>🛡️ Secure &amp; Private</b><span>Files stay in your browser</span></div>
 </div></div>
 
-<section id="popular">
-<div class="sec-head"><div><h2>⭐ Popular Tools</h2><p>Most used tools by our amazing users</p></div><button class="btn" onclick="document.getElementById('all').scrollIntoView({behavior:'smooth'})">View All Tools →</button></div>
-<div class="cats">
+<section id="popular" class="reveal">
+<div class="sec-head"><div><h2>⭐ Popular Tools</h2><p>Most used tools by our amazing users</p></div><button class="btn" id="viewAllBtn">View All Tools →</button></div>
+<div class="cats" role="group" aria-label="Filter by category">
 <button class="chip on" data-cat="All">All</button>
 <button class="chip" data-cat="PDF">PDF</button>
 <button class="chip" data-cat="Image">Image</button>
@@ -53,17 +77,40 @@
 <div class="grid" id="grid"></div>
 </section>
 
-<section id="all">
-<div class="sec-head"><div><h2>🧰 All Tools</h2><p>Every tool on Toolora — click any card to use it right now, free.</p></div></div>
+<section id="all" class="reveal">
+<div class="sec-head"><div><h2>🧰 All Tools</h2><p>Every tool on Toolora — click any card to use it right now, free. No signup, no upload, everything runs in your browser.</p></div></div>
 <div class="grid" id="allGrid" style="margin-top:20px"></div>
 </section>
 
-<section id="contact">
-<div class="sec-head"><div><h2>Contact</h2><p>Built by Kashif Panhwer — Full-Stack Web Developer. WhatsApp +92 316 2563671 • kashifpanhwe@gmail.com • bykashif.site</p></div></div>
+<section id="why" class="reveal">
+<div class="sec-head"><div><h2>✨ Why Toolora?</h2><p>Built for speed, privacy and everyday work.</p></div></div>
+<div class="why-grid">
+<div class="why-card"><div class="why-icon">⚡</div><b>Fast, no waiting</b><span>Tools open instantly and run right in your browser — no queues, no installs.</span></div>
+<div class="why-card"><div class="why-icon">🔒</div><b>Private by design</b><span>Your files are processed on your device. Nothing is uploaded to a server.</span></div>
+<div class="why-card"><div class="why-icon">💚</div><b>100% free</b><span>Every tool is free, forever. No account, no trial, no hidden charges.</span></div>
+<div class="why-card"><div class="why-icon">📱</div><b>Works on any device</b><span>Phone, tablet or desktop — Toolora adapts to your screen.</span></div>
+</div>
 </section>
 
-<div class="modal" id="modal"><div class="panel" id="panel"></div></div>
-<footer><b>TOOLORA</b><br>Smart Tools. Simple Solutions.<br><br>© 2026 Toolora — Free tools, forever. Your files never leave your browser.</footer>
+<section id="contact" class="reveal">
+<div class="contact-card">
+<h2>Need a custom tool or website?</h2>
+<p>Built by <b>Kashif Panhwer</b> — Full-Stack Web Developer, Cyber Security Specialist.<br>WhatsApp <a href="https://wa.me/923162563671">+92 316 2563671</a> • <a href="mailto:kashifpanhwe@gmail.com">kashifpanhwe@gmail.com</a> • <a href="https://bykashif.site" target="_blank" rel="noopener">bykashif.site</a></p>
+<a class="btn-grn contact-btn" href="https://wa.me/923162563671" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+</div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+
+<footer>
+<div class="foot-in">
+<div class="foot-col"><b>TOOLORA</b><span>Smart Tools. Simple Solutions.</span><p>Free online tools for everyone — convert, compress, calculate, generate and create, all in one place.</p></div>
+<div class="foot-col"><b>Tools</b><a href="#popular">Popular Tools</a><a href="#all">All Tools</a><a href="#all">PDF Tools</a><a href="#all">Image Tools</a></div>
+<div class="foot-col"><b>Company</b><a href="#why">Why Toolora</a><a href="#contact">Contact</a><a href="https://bykashif.site" target="_blank" rel="noopener">bykashif.site</a><a href="https://kashifpanhwer.github.io" target="_blank" rel="noopener">Portfolio</a></div>
+</div>
+<p class="copy">© 2026 Toolora — Free tools, forever. Your files never leave your browser.</p>
+</footer>
 <script src="script.js"></script>
 </body>
 </html>
