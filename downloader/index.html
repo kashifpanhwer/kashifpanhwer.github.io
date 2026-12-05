@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/downloader/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Video Downloader — No Watermark | KASHIF CYBERX</title>
+<meta name="description" content="Download any TikTok video without watermark, with watermark, or as MP3 audio. 10+ APIs tested live, fastest working one is used automatically. Free, no login. By Kashif Cyberx.">
+<meta property="og:title" content="TikTok Video Downloader — KASHIF CYBERX">
+<meta property="og:description" content="Paste a TikTok link, get the video without watermark. 10+ APIs tested, only working ones shown green.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top"><span class="brand-mark">&gt;_</span><span class="brand-name">KASHIF <b>CYBERX</b></span></a>
+    <nav class="header-nav">
+      <a href="#downloader">Downloader</a>
+      <a href="#api-status">API Status</a>
+      <a href="#how">How To</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="#downloader">Download Now</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO / DOWNLOADER -->
+  <section class="hero" id="downloader">
+    <div class="wrap">
+      <p class="pill">● 3 of 14 APIs verified working — tested live, 05 Dec 2026</p>
+      <h1>TikTok Video<br><span>Downloader</span></h1>
+      <p class="sub">Paste any TikTok link. We try every working API in order — fastest first — and give you the video <b>without watermark</b>, with watermark, or as MP3. No login, no app, free.</p>
+
+      <form class="dl-form" id="dlForm">
+        <div class="input-row">
+          <span class="input-icon">🔗</span>
+          <input type="url" id="tiktokUrl" placeholder="Paste TikTok link here… e.g. tiktok.com/@user/video/123…" autocomplete="off" spellcheck="false" required>
+          <button type="button" class="btn btn-ghost" id="pasteBtn">Paste</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-big" id="getBtn">⬇ Get Video</button>
+        <p class="hint">Works with tiktok.com, vm.tiktok.com and vt.tiktok.com links. Only download videos you have the right to use.</p>
+      </form>
+
+      <div class="status-line" id="statusLine" hidden></div>
+
+      <!-- RESULT -->
+      <div class="result" id="result" hidden>
+        <div class="result-media">
+          <img id="resThumb" src="" alt="Video thumbnail" loading="lazy">
+          <span class="dur" id="resDur"></span>
+        </div>
+        <div class="result-info">
+          <p class="via" id="resVia"></p>
+          <h2 id="resTitle"></h2>
+          <p class="author" id="resAuthor"></p>
+          <p class="stats" id="resStats"></p>
+          <div class="dl-buttons">
+            <a class="btn btn-primary" id="btnNoWm" href="#" target="_blank" rel="noopener" download>⬇ No Watermark</a>
+            <a class="btn btn-outline" id="btnWm" href="#" target="_blank" rel="noopener" download>⬇ With Watermark</a>
+            <a class="btn btn-outline" id="btnAudio" href="#" target="_blank" rel="noopener" download>♪ Download Audio (MP3)</a>
+          </div>
+          <p class="tiny">Tip: if a download opens in a new tab instead of saving, long-press / right-click → "Save video as…". TikTok CDN links expire — download promptly.</p>
+        </div>
+      </div>
+
+      <!-- ATTEMPT LOG -->
+      <div class="attempts" id="attempts" hidden>
+        <h3>API attempts <span id="attemptSummary"></span></h3>
+        <ul id="attemptList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- API STATUS -->
+  <section class="section" id="api-status">
+    <div class="wrap">
+      <p class="kicker">Live transparency</p>
+      <h2>API Status Dashboard</h2>
+      <p class="lead">Every API below was tested for real on 05 Dec 2026 against a real TikTok video. Green = returned a working video link. Red = dead or blocked. Grey = needs a paid key. This page also re-tests each API from your browser on load — a browser test can fail on CORS even when the API itself works; that is marked honestly.</p>
+      <div class="api-grid" id="apiGrid"></div>
+      <p class="tiny">Last full server test: 05 Dec 2026, 11:22–11:28 UTC. Full evidence: <a href="API_TEST_RESULTS.md">API_TEST_RESULTS.md</a>. TikTok can block any of these at any time — the downloader always tries the next working one.</p>
+    </div>
+  </section>
+
+  <!-- RECENT -->
+  <section class="section section-alt">
+    <div class="wrap">
+      <h2>Recent Downloads</h2>
+      <p class="lead">Saved only on your device (localStorage). Nothing is sent to any server.</p>
+      <ul class="recent" id="recentList"></ul>
+      <button class="btn btn-ghost" id="clearRecent">Clear history</button>
+    </div>
+  </section>
+
+  <!-- HOW TO -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <p class="kicker">3 steps</p>
+      <h2>How To Download</h2>
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><h3>Copy the link</h3><p>Open TikTok, tap Share → Copy link on any public video.</p></div>
+        <div class="step"><span class="step-n">2</span><h3>Paste it here</h3><p>Paste the link in the box above and tap Get Video. We try every working API until one answers.</p></div>
+        <div class="step"><span class="step-n">3</span><h3>Download</h3><p>Pick No Watermark, With Watermark or Audio (MP3) — the file saves straight to your device.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <div class="faq-list">
+        <details><summary>Is it really free?</summary><p>Yes. No login, no app, no payment. The APIs used are free tiers; paid-key APIs are listed but never used.</p></details>
+        <details><summary>Why does it sometimes say "trying next API"?</summary><p>TikTok rate-limits these free APIs (about 1 request per second, 10,000 per day). If one is busy or down, the tool automatically tries the next working one.</p></details>
+        <details><summary>Why do some APIs show red?</summary><p>Because they were tested and failed — dead host, Cloudflare block, expired endpoint, or they returned spam links instead of a video. We show the real result instead of a fake green badge.</p></details>
+        <details><summary>Can I download private videos?</summary><p>No. Only public videos work. Private, friends-only or deleted videos cannot be fetched by any API.</p></details>
+        <details><summary>Is downloading legal?</summary><p>Download only videos you own or have permission to use, and respect the creator's rights. This tool is for personal, educational use.</p></details>
+        <details><summary>Why does the audio button sometimes not work?</summary><p>Some APIs don't return a separate audio track. When available (tikwm / savereelsfast) the MP3 button appears; otherwise it is hidden.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><span class="brand-mark">&gt;_</span> <b>KASHIF CYBERX</b> — TikTok Video Downloader</p>
+    <p class="tiny">Built by Kashif Cyberx · TikTok @kashifcyberx · bykashif.site · © 2026. Not affiliated with TikTok or ByteDance.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
