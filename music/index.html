@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KASHIF BEATS — Play. Download. Free. | Kashif Cyberx</title>
-<meta name="description" content="KASHIF BEATS — 8 original, copyright-free tracks. Play and download free, no login. Synthwave, Lo-Fi, Trap, Pop, Electronic, Acoustic, Dance.">
+<meta name="description" content="KASHIF BEATS — 16 original, copyright-free tracks including 8 Urdu Pakistani songs, plus 10 famous Pakistani hits on official YouTube. Play and download free, no login. Synthwave, Lo-Fi, Trap, Pop, Urdu Ghazal, Bhangra, Sufi.">
 <meta property="og:title" content="KASHIF BEATS — Play. Download. Free.">
-<meta property="og:description" content="8 original copyright-free tracks by Kashif Cyberx. Play and download free.">
+<meta property="og:description" content="16 original copyright-free tracks by Kashif Cyberx, including 8 Urdu Pakistani songs. Play and download free.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -17,6 +17,8 @@
   <div class="wrap header-in">
     <a class="logo" href="#top"><span class="logo-k">K</span><span class="logo-txt">KASHIF <b>BEATS</b></span></a>
     <nav class="main-nav" id="mainNav">
+      <a href="#urdu-tracks">🇵🇰 Urdu Songs</a>
+      <a href="#pakistani-hits">🔥 Pakistani Hits</a>
       <a href="#top-tracks">Top Tracks</a>
       <a href="#all-tracks">All Tracks</a>
       <a href="#about">About</a>
@@ -32,13 +34,13 @@
       <div class="hero-txt">
         <span class="pill">🎵 100% Original · Copyright-Free</span>
         <h1>Play. <span class="grad">Download.</span><br>Free.</h1>
-        <p>8 original tracks made by <b>Kashif Cyberx</b>. Synthwave, Lo-Fi, Trap, Pop and more — press play, no login, no ads, no limits.</p>
+        <p>16 original tracks made by <b>Kashif Cyberx</b> — including <b>8 Urdu Pakistani songs</b> (Ghazal, Bhangra, Sufi, Lo-Fi). Synthwave, Trap, Pop and more — press play, no login, no ads, no limits. Plus <b>10 famous Pakistani hits</b> — official YouTube videos se, play-only.</p>
         <div class="hero-btns">
           <button class="btn-primary" id="heroPlay">▶ Play Featured</button>
           <a class="btn-ghost" href="#all-tracks">Browse All Tracks</a>
         </div>
         <div class="hero-stats">
-          <div><b>8</b><span>Original Tracks</span></div>
+          <div><b>16</b><span>Original Tracks</span></div>
           <div><b>100%</b><span>Free Forever</span></div>
           <div><b>0</b><span>Login Needed</span></div>
         </div>
@@ -63,6 +65,7 @@
     </div>
     <div class="chips" id="genreChips">
       <button class="chip active" data-genre="All">All</button>
+      <button class="chip" data-genre="Urdu">🇵🇰 Urdu Pakistani</button>
       <button class="chip" data-genre="Synthwave">Synthwave</button>
       <button class="chip" data-genre="Lo-Fi">Lo-Fi</button>
       <button class="chip" data-genre="Trap">Trap</button>
@@ -72,6 +75,27 @@
       <button class="chip" data-genre="Dance">Dance</button>
       <button class="chip chip-liked" data-genre="Liked">♥ Liked</button>
     </div>
+  </section>
+
+  <!-- URDU PAKISTANI SONGS -->
+  <section class="wrap" id="urdu-tracks">
+    <h2 class="sec-title">🇵🇰 Urdu Pakistani Songs</h2>
+    <p class="sec-sub">8 original Urdu-style songs — Ghazal, Bhangra, Sufi, Lo-Fi, Hip-Hop, Classical aur Rock. Apne andaaz mein, copyright-free.</p>
+    <div class="track-grid" id="urduGrid"></div>
+  </section>
+
+  <!-- PAKISTANI HITS — OFFICIAL YOUTUBE EMBEDS -->
+  <section class="wrap" id="pakistani-hits">
+    <h2 class="sec-title">🔥 Pakistani Hits — Official</h2>
+    <p class="sec-sub">Pakistan ke mashhoor gaane — official YouTube videos se chal rahe hain. <b>Play only — download nahi hota</b> (copyright). Original downloadable gaane upar wale sections mein hain.</p>
+    <div class="hits-player">
+      <div class="hits-frame">
+        <iframe id="hitFrame" src="https://www.youtube-nocookie.com/embed/5Eqb_-j3FDA?rel=0" title="Pakistani Hits player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <p class="hit-now" id="hitNow"><b>▶ Now Playing:</b> Pasoori — Ali Sethi x Shae Gill · Coke Studio Season 14</p>
+    </div>
+    <div class="hit-list" id="hitsList"></div>
+    <p class="hit-note">ℹ️ Ye gaane Kashif Beats par host nahi hain — ye YouTube ke official player se chal rahe hain (Coke Studio, T-Series, Universal Music, NESCAFÉ Basement aur artists ke official channels). Isi liye in par download button nahi hai.</p>
   </section>
 
   <!-- TOP TRACKS -->
@@ -90,7 +114,7 @@
   <!-- ABOUT -->
   <section class="wrap about" id="about">
     <h2 class="sec-title">About Kashif Beats</h2>
-    <p>Every track on this page is <b>100% original</b> — composed and produced by Kashif Cyberx. No famous songs, no YouTube downloads, no copyright strikes. Play them anywhere, download them for free, and use them in your own videos and projects. Made with love in Mirpurkhas, Sindh, Pakistan. 🇵🇰</p>
+    <p>Every track on this page is <b>100% original</b> — composed and produced by Kashif Cyberx. No famous songs, no YouTube downloads, no copyright strikes. Play them anywhere, download them for free, and use them in your own videos and projects. The "Pakistani Hits" section plays famous songs through YouTube's official player only — those songs are not hosted or downloadable here. Made with love in Mirpurkhas, Sindh, Pakistan. 🇵🇰</p>
   </section>
 </main>
 
